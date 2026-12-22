@@ -35,12 +35,16 @@ class AppTheme {
         backgroundColor: _primaryColor,
         foregroundColor: Colors.white,
         titleTextStyle: TextStyle(
-            fontSize: 20, fontWeight: FontWeight.w600, color: Colors.white),
+          fontSize: 20,
+          fontWeight: FontWeight.w600,
+          color: Colors.white,
+        ),
       ),
       cardTheme: const CardThemeData(
         elevation: 2,
         shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.all(Radius.circular(12))),
+          borderRadius: BorderRadius.all(Radius.circular(12)),
+        ),
         clipBehavior: Clip.antiAlias,
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
@@ -52,8 +56,10 @@ class AppTheme {
       ),
       inputDecorationTheme: InputDecorationTheme(
         border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
-        contentPadding:
-            const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 16,
+          vertical: 12,
+        ),
       ),
     );
   }
@@ -80,13 +86,17 @@ class AppTheme {
         backgroundColor: Color(0xFF1E1E1E),
         foregroundColor: Colors.white,
         titleTextStyle: TextStyle(
-            fontSize: 20, fontWeight: FontWeight.w600, color: Colors.white),
+          fontSize: 20,
+          fontWeight: FontWeight.w600,
+          color: Colors.white,
+        ),
       ),
       cardTheme: const CardThemeData(
         elevation: 4,
         color: Color(0xFF2C2C2C),
         shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.all(Radius.circular(12))),
+          borderRadius: BorderRadius.all(Radius.circular(12)),
+        ),
         clipBehavior: Clip.antiAlias,
       ),
     );

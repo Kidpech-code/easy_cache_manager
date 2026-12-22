@@ -22,7 +22,7 @@ class WebStorageAdapter {
       web.window.localStorage.setItem(_keyPrefix + key, jsonString);
     } catch (e) {
       if (kDebugMode) {
-        print('WebStorageAdapter: Error saving $key: $e');
+        debugPrint('WebStorageAdapter: Error saving $key: $e');
       }
       rethrow;
     }
@@ -37,7 +37,7 @@ class WebStorageAdapter {
       return jsonDecode(jsonString) as Map<String, dynamic>;
     } catch (e) {
       if (kDebugMode) {
-        print('WebStorageAdapter: Error loading $key: $e');
+        debugPrint('WebStorageAdapter: Error loading $key: $e');
       }
       return null;
     }

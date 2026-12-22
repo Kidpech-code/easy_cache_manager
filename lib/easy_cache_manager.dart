@@ -8,13 +8,13 @@
 /// See the README for initialization, migration, and privacy guidance.
 library;
 
-// 🚀 Pure Hive Performance Revolution
+// Storage
 export 'src/core/storage/hive_cache_storage.dart';
 export 'src/core/storage/cache_storage_factory.dart';
 export 'src/core/storage/simple_cache_storage.dart';
 export 'src/utils/hive_performance_benchmark.dart';
 
-// 🤖 Smart Auto-Configuration AI System
+// Configuration helpers
 export 'src/utils/auto_config.dart';
 
 // 🎯 Core Cache Manager

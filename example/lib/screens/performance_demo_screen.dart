@@ -48,21 +48,13 @@ class _PerformanceDemoScreenState extends State<PerformanceDemoScreen>
       vsync: this,
     );
 
-    _progressAnimation = Tween<double>(
-      begin: 0.0,
-      end: 1.0,
-    ).animate(CurvedAnimation(
-      parent: _progressController,
-      curve: Curves.easeInOut,
-    ));
+    _progressAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
+      CurvedAnimation(parent: _progressController, curve: Curves.easeInOut),
+    );
 
-    _chartAnimation = Tween<double>(
-      begin: 0.0,
-      end: 1.0,
-    ).animate(CurvedAnimation(
-      parent: _chartController,
-      curve: Curves.elasticOut,
-    ));
+    _chartAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
+      CurvedAnimation(parent: _chartController, curve: Curves.elasticOut),
+    );
   }
 
   @override
@@ -137,8 +129,8 @@ class _PerformanceDemoScreenState extends State<PerformanceDemoScreen>
                 Text(
                   'Choose Your Experience Level',
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.bold,
-                      ),
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
               ],
             ),
@@ -174,10 +166,7 @@ class _PerformanceDemoScreenState extends State<PerformanceDemoScreen>
             const SizedBox(height: 8),
             Text(
               _getUserLevelDescription(_selectedUserLevel),
-              style: TextStyle(
-                color: Colors.grey[600],
-                fontSize: 12,
-              ),
+              style: TextStyle(color: Colors.grey[600], fontSize: 12),
             ),
           ],
         ),
@@ -199,8 +188,8 @@ class _PerformanceDemoScreenState extends State<PerformanceDemoScreen>
                 Text(
                   'Performance Testing Suite',
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.bold,
-                      ),
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
               ],
             ),
@@ -219,16 +208,16 @@ class _PerformanceDemoScreenState extends State<PerformanceDemoScreen>
               ),
               child: Row(
                 children: [
-                  Icon(Icons.lightbulb_outline,
-                      color: Colors.blue[600], size: 20),
+                  Icon(
+                    Icons.lightbulb_outline,
+                    color: Colors.blue[600],
+                    size: 20,
+                  ),
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
                       _getTipText(_selectedUserLevel),
-                      style: TextStyle(
-                        color: Colors.blue[800],
-                        fontSize: 12,
-                      ),
+                      style: TextStyle(color: Colors.blue[800], fontSize: 12),
                     ),
                   ),
                 ],
@@ -248,9 +237,9 @@ class _PerformanceDemoScreenState extends State<PerformanceDemoScreen>
       children: [
         Text(
           'Available Performance Tests',
-          style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                fontWeight: FontWeight.bold,
-              ),
+          style: Theme.of(
+            context,
+          ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
         ),
         const SizedBox(height: 8),
         GridView.builder(
@@ -322,43 +311,39 @@ class _PerformanceDemoScreenState extends State<PerformanceDemoScreen>
                     ),
                   ),
                   if (hasResult)
-                    Icon(Icons.check_circle,
-                        color: Colors.green[600], size: 20),
+                    Icon(
+                      Icons.check_circle,
+                      color: Colors.green[600],
+                      size: 20,
+                    ),
                 ],
               ),
               const SizedBox(height: 12),
               Text(
                 test.description,
-                style: TextStyle(
-                  fontSize: 12,
-                  color: Colors.grey[600],
-                ),
+                style: TextStyle(fontSize: 12, color: Colors.grey[600]),
                 maxLines: _selectedUserLevel == 'Beginner' ? 2 : 3,
                 overflow: TextOverflow.ellipsis,
               ),
               const Spacer(),
               Row(
                 children: [
-                  Icon(
-                    Icons.timer,
-                    size: 14,
-                    color: Colors.grey[500],
-                  ),
+                  Icon(Icons.timer, size: 14, color: Colors.grey[500]),
                   const SizedBox(width: 4),
                   Text(
                     '~${test.estimatedDuration}s',
-                    style: TextStyle(
-                      fontSize: 11,
-                      color: Colors.grey[500],
-                    ),
+                    style: TextStyle(fontSize: 11, color: Colors.grey[500]),
                   ),
                   const Spacer(),
                   Container(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 2,
+                    ),
                     decoration: BoxDecoration(
-                      color: _getDifficultyColor(test.difficulty)
-                          .withValues(alpha: 0.1),
+                      color: _getDifficultyColor(
+                        test.difficulty,
+                      ).withValues(alpha: 0.1),
                       borderRadius: BorderRadius.circular(8),
                     ),
                     child: Text(
@@ -394,9 +379,9 @@ class _PerformanceDemoScreenState extends State<PerformanceDemoScreen>
                 Text(
                   'Running: ${_currentTest!.testName}',
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.bold,
-                        color: Colors.blue[800],
-                      ),
+                    fontWeight: FontWeight.bold,
+                    color: Colors.blue[800],
+                  ),
                 ),
               ],
             ),
@@ -414,10 +399,7 @@ class _PerformanceDemoScreenState extends State<PerformanceDemoScreen>
             const SizedBox(height: 8),
             Text(
               _currentTest!.statusMessage,
-              style: TextStyle(
-                color: Colors.blue[700],
-                fontSize: 12,
-              ),
+              style: TextStyle(color: Colors.blue[700], fontSize: 12),
             ),
           ],
         ),
@@ -439,8 +421,8 @@ class _PerformanceDemoScreenState extends State<PerformanceDemoScreen>
                 Text(
                   'Test Results',
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.bold,
-                      ),
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
                 const Spacer(),
                 TextButton.icon(
@@ -522,11 +504,14 @@ class _PerformanceDemoScreenState extends State<PerformanceDemoScreen>
               ],
               Expanded(
                 child: Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 4,
+                  ),
                   decoration: BoxDecoration(
-                    color: _getImprovementColor(result.improvement)
-                        .withValues(alpha: 0.1),
+                    color: _getImprovementColor(
+                      result.improvement,
+                    ).withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: Text(
@@ -563,8 +548,8 @@ class _PerformanceDemoScreenState extends State<PerformanceDemoScreen>
                 Text(
                   'Performance Insights',
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.bold,
-                      ),
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
               ],
             ),
@@ -602,10 +587,7 @@ class _PerformanceDemoScreenState extends State<PerformanceDemoScreen>
                   ),
                 ),
                 const SizedBox(height: 4),
-                Text(
-                  insight.description,
-                  style: const TextStyle(fontSize: 13),
-                ),
+                Text(insight.description, style: const TextStyle(fontSize: 13)),
                 if (insight.recommendation.isNotEmpty) ...[
                   const SizedBox(height: 8),
                   Container(
@@ -616,8 +598,11 @@ class _PerformanceDemoScreenState extends State<PerformanceDemoScreen>
                     ),
                     child: Row(
                       children: [
-                        Icon(Icons.lightbulb_outline,
-                            size: 16, color: Colors.grey[600]),
+                        Icon(
+                          Icons.lightbulb_outline,
+                          size: 16,
+                          color: Colors.grey[600],
+                        ),
                         const SizedBox(width: 6),
                         Expanded(
                           child: Text(
@@ -686,8 +671,8 @@ class _PerformanceDemoScreenState extends State<PerformanceDemoScreen>
         }
       }
       stopwatchWithoutCache.stop();
-      final withoutCacheTime =
-          stopwatchWithoutCache.elapsedMilliseconds.toDouble();
+      final withoutCacheTime = stopwatchWithoutCache.elapsedMilliseconds
+          .toDouble();
 
       // Update status
       setState(() {
@@ -775,15 +760,17 @@ class _PerformanceDemoScreenState extends State<PerformanceDemoScreen>
   void _exportResults() {
     // In a real app, this would export to a file
     final export = _testResults
-        .map((r) => {
-              'test': r.testName,
-              'withCache': r.withCache,
-              'withoutCache': r.withoutCache,
-              'improvement':
-                  '${(r.withoutCache / r.withCache).toStringAsFixed(2)}x',
-              'operations': r.operations,
-              'timestamp': r.timestamp.toIso8601String(),
-            })
+        .map(
+          (r) => {
+            'test': r.testName,
+            'withCache': r.withCache,
+            'withoutCache': r.withoutCache,
+            'improvement':
+                '${(r.withoutCache / r.withCache).toStringAsFixed(2)}x',
+            'operations': r.operations,
+            'timestamp': r.timestamp.toIso8601String(),
+          },
+        )
         .toList();
 
     ScaffoldMessenger.of(context).showSnackBar(
@@ -799,8 +786,10 @@ class _PerformanceDemoScreenState extends State<PerformanceDemoScreen>
                 content: SingleChildScrollView(
                   child: Text(
                     export.map((e) => e.toString()).join('\n\n'),
-                    style:
-                        const TextStyle(fontFamily: 'monospace', fontSize: 12),
+                    style: const TextStyle(
+                      fontFamily: 'monospace',
+                      fontSize: 12,
+                    ),
                   ),
                 ),
                 actions: [
@@ -1009,8 +998,10 @@ class _PerformanceDemoScreenState extends State<PerformanceDemoScreen>
           icon: Icons.memory,
           color: Colors.deepPurple,
           testFunction: (cache, useCache, i) async {
-            final largeData =
-                List.generate(1000, (j) => 'Large data item $i$j').join(' ');
+            final largeData = List.generate(
+              1000,
+              (j) => 'Large data item $i$j',
+            ).join(' ');
             if (useCache) {
               await cache.get<String>('memory_test_$i', () async {
                 await Future.delayed(const Duration(milliseconds: 20));
@@ -1084,70 +1075,83 @@ class _PerformanceDemoScreenState extends State<PerformanceDemoScreen>
 
     final insights = <_PerformanceInsight>[];
     final totalTests = _testResults.length;
-    final averageImprovement = _testResults
+    final averageImprovement =
+        _testResults
             .map((r) => r.withoutCache / r.withCache)
             .reduce((a, b) => a + b) /
         totalTests;
 
     // Overall performance insight
     if (averageImprovement > 4) {
-      insights.add(_PerformanceInsight(
-        title: 'Excellent Cache Performance!',
-        description:
-            'Your cache is providing outstanding performance improvements across all tests. Average ${averageImprovement.toStringAsFixed(1)}x faster!',
-        recommendation:
-            'Keep using these caching patterns in your production applications.',
-        icon: Icons.star,
-        color: Colors.green,
-      ));
+      insights.add(
+        _PerformanceInsight(
+          title: 'Excellent Cache Performance!',
+          description:
+              'Your cache is providing outstanding performance improvements across all tests. Average ${averageImprovement.toStringAsFixed(1)}x faster!',
+          recommendation:
+              'Keep using these caching patterns in your production applications.',
+          icon: Icons.star,
+          color: Colors.green,
+        ),
+      );
     } else if (averageImprovement > 2) {
-      insights.add(_PerformanceInsight(
-        title: 'Good Performance Gains',
-        description:
-            'Cache is providing solid performance benefits. Average ${averageImprovement.toStringAsFixed(1)}x improvement.',
-        recommendation:
-            'Consider optimizing cache configuration for even better results.',
-        icon: Icons.thumb_up,
-        color: Colors.blue,
-      ));
+      insights.add(
+        _PerformanceInsight(
+          title: 'Good Performance Gains',
+          description:
+              'Cache is providing solid performance benefits. Average ${averageImprovement.toStringAsFixed(1)}x improvement.',
+          recommendation:
+              'Consider optimizing cache configuration for even better results.',
+          icon: Icons.thumb_up,
+          color: Colors.blue,
+        ),
+      );
     } else {
-      insights.add(_PerformanceInsight(
-        title: 'Room for Improvement',
-        description:
-            'Cache performance could be better. Average ${averageImprovement.toStringAsFixed(1)}x improvement.',
-        recommendation:
-            'Review cache size, TTL settings, and eviction policies.',
-        icon: Icons.warning,
-        color: Colors.orange,
-      ));
+      insights.add(
+        _PerformanceInsight(
+          title: 'Room for Improvement',
+          description:
+              'Cache performance could be better. Average ${averageImprovement.toStringAsFixed(1)}x improvement.',
+          recommendation:
+              'Review cache size, TTL settings, and eviction policies.',
+          icon: Icons.warning,
+          color: Colors.orange,
+        ),
+      );
     }
 
     // Best performing test
-    final bestTest = _testResults.reduce((a, b) =>
-        (a.withoutCache / a.withCache) > (b.withoutCache / b.withCache)
-            ? a
-            : b);
-    insights.add(_PerformanceInsight(
-      title: 'Best Test: ${bestTest.testName}',
-      description:
-          'This test showed the highest performance gain: ${(bestTest.withoutCache / bestTest.withCache).toStringAsFixed(1)}x faster.',
-      recommendation:
-          'This pattern works exceptionally well for your use case.',
-      icon: Icons.trending_up,
-      color: Colors.green,
-    ));
+    final bestTest = _testResults.reduce(
+      (a, b) => (a.withoutCache / a.withCache) > (b.withoutCache / b.withCache)
+          ? a
+          : b,
+    );
+    insights.add(
+      _PerformanceInsight(
+        title: 'Best Test: ${bestTest.testName}',
+        description:
+            'This test showed the highest performance gain: ${(bestTest.withoutCache / bestTest.withCache).toStringAsFixed(1)}x faster.',
+        recommendation:
+            'This pattern works exceptionally well for your use case.',
+        icon: Icons.trending_up,
+        color: Colors.green,
+      ),
+    );
 
     // Operations insight
-    final totalOperations =
-        _testResults.map((r) => r.operations).reduce((a, b) => a + b);
-    insights.add(_PerformanceInsight(
-      title: 'Operations Completed',
-      description:
-          'Successfully completed $totalOperations cache operations across $totalTests different test scenarios.',
-      recommendation: 'Great job testing various cache patterns!',
-      icon: Icons.assessment,
-      color: Colors.purple,
-    ));
+    final totalOperations = _testResults
+        .map((r) => r.operations)
+        .reduce((a, b) => a + b);
+    insights.add(
+      _PerformanceInsight(
+        title: 'Operations Completed',
+        description:
+            'Successfully completed $totalOperations cache operations across $totalTests different test scenarios.',
+        recommendation: 'Great job testing various cache patterns!',
+        icon: Icons.assessment,
+        color: Colors.purple,
+      ),
+    );
 
     return insights;
   }
@@ -1163,7 +1167,7 @@ class _PerformanceTest {
   final IconData icon;
   final Color color;
   final Future<void> Function(dynamic cache, bool useCache, int iteration)
-      testFunction;
+  testFunction;
 
   _PerformanceTest({
     required this.name,
@@ -1257,15 +1261,35 @@ class _ResultsChartPainter extends CustomPainter {
       final x = barWidth * (i * 2 + 1);
 
       // Draw bars
-      _drawBar(canvas, size, x, barWidth * 0.4, result.withCache, maxValue,
-          Colors.green, animation);
-      _drawBar(canvas, size, x + barWidth * 0.5, barWidth * 0.4,
-          result.withoutCache, maxValue, Colors.red, animation);
+      _drawBar(
+        canvas,
+        size,
+        x,
+        barWidth * 0.4,
+        result.withCache,
+        maxValue,
+        Colors.green,
+        animation,
+      );
+      _drawBar(
+        canvas,
+        size,
+        x + barWidth * 0.5,
+        barWidth * 0.4,
+        result.withoutCache,
+        maxValue,
+        Colors.red,
+        animation,
+      );
 
       // Draw labels if not beginner
       if (userLevel != 'Beginner') {
         _drawLabel(
-            canvas, x + barWidth * 0.25, size.height - 10, result.testName);
+          canvas,
+          x + barWidth * 0.25,
+          size.height - 10,
+          result.testName,
+        );
       }
     }
 
@@ -1273,8 +1297,16 @@ class _ResultsChartPainter extends CustomPainter {
     _drawLegend(canvas, size);
   }
 
-  void _drawBar(Canvas canvas, Size size, double x, double width, double value,
-      double maxValue, Color color, double animation) {
+  void _drawBar(
+    Canvas canvas,
+    Size size,
+    double x,
+    double width,
+    double value,
+    double maxValue,
+    Color color,
+    double animation,
+  ) {
     final normalizedHeight =
         (value / maxValue) * (size.height * 0.8) * animation;
     final rect = Rect.fromLTWH(
@@ -1312,8 +1344,9 @@ class _ResultsChartPainter extends CustomPainter {
 
     final withCacheTextPainter = TextPainter(
       text: const TextSpan(
-          text: 'With Cache',
-          style: TextStyle(color: Colors.black, fontSize: 12)),
+        text: 'With Cache',
+        style: TextStyle(color: Colors.black, fontSize: 12),
+      ),
       textDirection: TextDirection.ltr,
     );
     withCacheTextPainter.layout();
@@ -1325,8 +1358,9 @@ class _ResultsChartPainter extends CustomPainter {
 
     final withoutCacheTextPainter = TextPainter(
       text: const TextSpan(
-          text: 'Without Cache',
-          style: TextStyle(color: Colors.black, fontSize: 12)),
+        text: 'Without Cache',
+        style: TextStyle(color: Colors.black, fontSize: 12),
+      ),
       textDirection: TextDirection.ltr,
     );
     withoutCacheTextPainter.layout();

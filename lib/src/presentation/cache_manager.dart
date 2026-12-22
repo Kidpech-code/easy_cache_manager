@@ -14,16 +14,15 @@ import '../data/datasources/network_remote_data_source.dart';
 import '../core/network/network_info.dart';
 import '../core/storage/hive_cache_storage.dart';
 
-/// Main cache manager class - the high-performance caching solution for Flutter.
+/// HTTP response cache for Flutter, stored in Hive CE boxes.
 ///
-/// [CacheManager] provides a comprehensive caching solution built on Hive NoSQL
-/// storage for maximum performance. It supports intelligent eviction policies,
-/// real-time monitoring, and cross-platform compatibility.
+/// [CacheManager] caches JSON and binary responses, serves stale entries
+/// when a request fails, and reports status and statistics as streams.
 ///
 /// ## Features:
-/// - **10-50x faster** than traditional caching solutions
 /// - **Cross-platform**: Web, iOS, Android, Windows, macOS, Linux
-/// - **Smart eviction**: LRU, LFU, TTL, Size-based policies
+/// - **Limits**: oldest entries are evicted past `maxCacheSize` or
+///   `maxCacheEntries`; expired entries are removed by `cleanup()`
 /// - **Real-time monitoring**: Statistics and status streams
 /// - **Type-safe**: Comprehensive error handling
 /// - **Offline support**: Automatic fallback to cached data

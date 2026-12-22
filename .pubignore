@@ -51,3 +51,19 @@ comparison.json
 # Alternate legacy documentation stays in GitHub; doc/ is shipped to pub.dev.
 docs/
 .github/
+
+# Internal reports and coverage are not part of the package.
+coverage/
+/ASSETS_AND_DEPENDENCIES.md
+/AUDIT_REPORT.md
+/CRITICAL_ISSUES_ANALYSIS.md
+/ENHANCEMENT_SUMMARY.md
+/FINAL_VERIFICATION.md
+/IMPLEMENTATION_COMPLETE.md
+/PERFORMANCE_MIGRATION.md
+/PERFORMANCE_REVOLUTION_COMPLETE.md
+/PROGRESS_UPDATE.md
+/README_NEW.md
+/README_OLD.md
+/REQUIREMENTS_VERIFICATION.md
+/TRANSFORMATION_*.md

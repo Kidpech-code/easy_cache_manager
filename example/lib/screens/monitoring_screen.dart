@@ -62,21 +62,13 @@ class _MonitoringScreenState extends State<MonitoringScreen>
       vsync: this,
     );
 
-    _pulseAnimation = Tween<double>(
-      begin: 0.0,
-      end: 1.0,
-    ).animate(CurvedAnimation(
-      parent: _pulseController,
-      curve: Curves.easeInOut,
-    ));
+    _pulseAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
+      CurvedAnimation(parent: _pulseController, curve: Curves.easeInOut),
+    );
 
-    _chartAnimation = Tween<double>(
-      begin: 0.0,
-      end: 1.0,
-    ).animate(CurvedAnimation(
-      parent: _chartController,
-      curve: Curves.easeInOut,
-    ));
+    _chartAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
+      CurvedAnimation(parent: _chartController, curve: Curves.easeInOut),
+    );
 
     // Start animations
     _pulseController.repeat(reverse: true);
@@ -114,22 +106,25 @@ class _MonitoringScreenState extends State<MonitoringScreen>
       final now = DateTime.now();
 
       setState(() {
-        _metricsHistory.add(_MetricsSnapshot(
-          timestamp: now,
-          hitRate: stats.hitRate,
-          missRate: stats.missRate,
-          totalEntries: stats.totalEntries,
-          totalSize: stats.totalSizeInBytes,
-          hitCount: stats.hitCount,
-          missCount: stats.missCount,
-          evictionCount: stats.evictionCount,
-          averageLoadTime: stats.averageLoadTime,
-        ));
+        _metricsHistory.add(
+          _MetricsSnapshot(
+            timestamp: now,
+            hitRate: stats.hitRate,
+            missRate: stats.missRate,
+            totalEntries: stats.totalEntries,
+            totalSize: stats.totalSizeInBytes,
+            hitCount: stats.hitCount,
+            missCount: stats.missCount,
+            evictionCount: stats.evictionCount,
+            averageLoadTime: stats.averageLoadTime,
+          ),
+        );
 
         // Keep only recent metrics based on selected time range
         final cutoffTime = _getCutoffTime();
-        _metricsHistory
-            .removeWhere((snapshot) => snapshot.timestamp.isBefore(cutoffTime));
+        _metricsHistory.removeWhere(
+          (snapshot) => snapshot.timestamp.isBefore(cutoffTime),
+        );
       });
     } catch (e) {
       // Handle errors gracefully
@@ -181,8 +176,9 @@ class _MonitoringScreenState extends State<MonitoringScreen>
         actions: [
           IconButton(
             icon: Icon(_isRealTimeEnabled ? Icons.pause : Icons.play_arrow),
-            tooltip:
-                _isRealTimeEnabled ? 'Pause monitoring' : 'Start monitoring',
+            tooltip: _isRealTimeEnabled
+                ? 'Pause monitoring'
+                : 'Start monitoring',
             onPressed: () {
               setState(() {
                 _isRealTimeEnabled = !_isRealTimeEnabled;
@@ -252,22 +248,20 @@ class _MonitoringScreenState extends State<MonitoringScreen>
           children: [
             Row(
               children: [
-                Icon(
-                  Icons.monitor_heart,
-                  color: Colors.blue[600],
-                  size: 24,
-                ),
+                Icon(Icons.monitor_heart, color: Colors.blue[600], size: 24),
                 const SizedBox(width: 8),
                 Text(
                   'System Status',
-                  style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                        fontWeight: FontWeight.bold,
-                      ),
+                  style: Theme.of(
+                    context,
+                  ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
                 ),
                 const Spacer(),
                 Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 4,
+                  ),
                   decoration: BoxDecoration(
                     color: _getSystemHealthColor().withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(12),
@@ -329,7 +323,11 @@ class _MonitoringScreenState extends State<MonitoringScreen>
   }
 
   Widget _buildStatusItem(
-      String label, String value, IconData icon, Color color) {
+    String label,
+    String value,
+    IconData icon,
+    Color color,
+  ) {
     return Column(
       children: [
         Container(
@@ -343,17 +341,11 @@ class _MonitoringScreenState extends State<MonitoringScreen>
         const SizedBox(height: 8),
         Text(
           value,
-          style: const TextStyle(
-            fontSize: 18,
-            fontWeight: FontWeight.bold,
-          ),
+          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
         ),
         Text(
           label,
-          style: TextStyle(
-            fontSize: 12,
-            color: Colors.grey[600],
-          ),
+          style: TextStyle(fontSize: 12, color: Colors.grey[600]),
           textAlign: TextAlign.center,
         ),
       ],
@@ -406,7 +398,12 @@ class _MonitoringScreenState extends State<MonitoringScreen>
   }
 
   Widget _buildMetricCard(
-      String title, String value, double change, IconData icon, Color color) {
+    String title,
+    String value,
+    double change,
+    IconData icon,
+    Color color,
+  ) {
     final isPositive = change > 0;
 
     return Card(
@@ -421,19 +418,16 @@ class _MonitoringScreenState extends State<MonitoringScreen>
                 const SizedBox(width: 8),
                 Text(
                   title,
-                  style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                        color: Colors.grey[600],
-                      ),
+                  style: Theme.of(
+                    context,
+                  ).textTheme.labelMedium?.copyWith(color: Colors.grey[600]),
                 ),
               ],
             ),
             const SizedBox(height: 8),
             Text(
               value,
-              style: const TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight.bold,
-              ),
+              style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
             ),
             if (change != 0) ...[
               const SizedBox(height: 4),
@@ -471,9 +465,9 @@ class _MonitoringScreenState extends State<MonitoringScreen>
           children: [
             Text(
               'Monitoring Controls',
-              style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.bold,
-                  ),
+              style: Theme.of(
+                context,
+              ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 16),
             Row(
@@ -521,8 +515,10 @@ class _MonitoringScreenState extends State<MonitoringScreen>
                         initialValue: _selectedMetric,
                         decoration: const InputDecoration(
                           border: OutlineInputBorder(),
-                          contentPadding:
-                              EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                          contentPadding: EdgeInsets.symmetric(
+                            horizontal: 12,
+                            vertical: 8,
+                          ),
                         ),
                         items: _availableMetrics.map((metric) {
                           return DropdownMenuItem(
@@ -563,8 +559,8 @@ class _MonitoringScreenState extends State<MonitoringScreen>
                 Text(
                   '$_selectedMetric - ${_timeRanges[_selectedTimeRange]}',
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.bold,
-                      ),
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
               ],
             ),
@@ -611,26 +607,14 @@ class _MonitoringScreenState extends State<MonitoringScreen>
         Container(
           width: 12,
           height: 12,
-          decoration: BoxDecoration(
-            color: color,
-            shape: BoxShape.circle,
-          ),
+          decoration: BoxDecoration(color: color, shape: BoxShape.circle),
         ),
         const SizedBox(height: 4),
         Text(
           label,
-          style: const TextStyle(
-            fontSize: 10,
-            fontWeight: FontWeight.bold,
-          ),
+          style: const TextStyle(fontSize: 10, fontWeight: FontWeight.bold),
         ),
-        Text(
-          range,
-          style: TextStyle(
-            fontSize: 8,
-            color: Colors.grey[600],
-          ),
-        ),
+        Text(range, style: TextStyle(fontSize: 8, color: Colors.grey[600])),
       ],
     );
   }
@@ -655,8 +639,8 @@ class _MonitoringScreenState extends State<MonitoringScreen>
                 Text(
                   'Detailed Metrics',
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.bold,
-                      ),
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
               ],
             ),
@@ -670,23 +654,39 @@ class _MonitoringScreenState extends State<MonitoringScreen>
 
   Widget _buildMetricsGrid(_MetricsSnapshot metrics) {
     final metricItems = [
-      _MetricItem('Total Requests', '${metrics.hitCount + metrics.missCount}',
-          Icons.call_made),
       _MetricItem(
-          'Cache Hits', '${metrics.hitCount}', Icons.check_circle_outline),
+        'Total Requests',
+        '${metrics.hitCount + metrics.missCount}',
+        Icons.call_made,
+      ),
+      _MetricItem(
+        'Cache Hits',
+        '${metrics.hitCount}',
+        Icons.check_circle_outline,
+      ),
       _MetricItem('Cache Misses', '${metrics.missCount}', Icons.error_outline),
-      _MetricItem('Hit Rate', '${(metrics.hitRate * 100).toStringAsFixed(2)}%',
-          Icons.percent),
-      _MetricItem('Miss Rate',
-          '${(metrics.missRate * 100).toStringAsFixed(2)}%', Icons.percent),
       _MetricItem(
-          'Evictions', '${metrics.evictionCount}', Icons.delete_outline),
+        'Hit Rate',
+        '${(metrics.hitRate * 100).toStringAsFixed(2)}%',
+        Icons.percent,
+      ),
+      _MetricItem(
+        'Miss Rate',
+        '${(metrics.missRate * 100).toStringAsFixed(2)}%',
+        Icons.percent,
+      ),
+      _MetricItem(
+        'Evictions',
+        '${metrics.evictionCount}',
+        Icons.delete_outline,
+      ),
       _MetricItem('Entries', '${metrics.totalEntries}', Icons.inventory),
       _MetricItem('Storage', _formatBytes(metrics.totalSize), Icons.storage),
       _MetricItem(
-          'Avg Load Time',
-          '${(metrics.averageLoadTime.inMicroseconds / 1000).toStringAsFixed(2)}ms',
-          Icons.timer),
+        'Avg Load Time',
+        '${(metrics.averageLoadTime.inMicroseconds / 1000).toStringAsFixed(2)}ms',
+        Icons.timer,
+      ),
     ];
 
     return GridView.builder(
@@ -723,10 +723,7 @@ class _MonitoringScreenState extends State<MonitoringScreen>
               ),
               Text(
                 item.label,
-                style: TextStyle(
-                  fontSize: 10,
-                  color: Colors.grey[600],
-                ),
+                style: TextStyle(fontSize: 10, color: Colors.grey[600]),
                 textAlign: TextAlign.center,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
@@ -759,8 +756,8 @@ class _MonitoringScreenState extends State<MonitoringScreen>
                 Text(
                   'System Health Indicators',
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.bold,
-                      ),
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
               ],
             ),
@@ -796,10 +793,7 @@ class _MonitoringScreenState extends State<MonitoringScreen>
                 ),
                 Text(
                   indicator.description,
-                  style: TextStyle(
-                    fontSize: 12,
-                    color: Colors.grey[600],
-                  ),
+                  style: TextStyle(fontSize: 12, color: Colors.grey[600]),
                 ),
               ],
             ),
@@ -844,8 +838,8 @@ class _MonitoringScreenState extends State<MonitoringScreen>
                 Text(
                   'Performance Recommendations',
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.bold,
-                      ),
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
               ],
             ),
@@ -874,10 +868,7 @@ class _MonitoringScreenState extends State<MonitoringScreen>
           ),
           const SizedBox(width: 12),
           Expanded(
-            child: Text(
-              recommendation,
-              style: const TextStyle(fontSize: 14),
-            ),
+            child: Text(recommendation, style: const TextStyle(fontSize: 14)),
           ),
         ],
       ),
@@ -915,77 +906,95 @@ class _MonitoringScreenState extends State<MonitoringScreen>
 
     // Hit Rate Indicator
     if (metrics.hitRate > 0.8) {
-      indicators.add(_HealthIndicator(
-        title: 'Excellent Cache Performance',
-        description: 'Your cache is performing exceptionally well',
-        status: 'Healthy',
-        color: Colors.green,
-      ));
+      indicators.add(
+        _HealthIndicator(
+          title: 'Excellent Cache Performance',
+          description: 'Your cache is performing exceptionally well',
+          status: 'Healthy',
+          color: Colors.green,
+        ),
+      );
     } else if (metrics.hitRate > 0.6) {
-      indicators.add(_HealthIndicator(
-        title: 'Good Cache Performance',
-        description: 'Cache is working well with room for optimization',
-        status: 'Good',
-        color: Colors.blue,
-      ));
+      indicators.add(
+        _HealthIndicator(
+          title: 'Good Cache Performance',
+          description: 'Cache is working well with room for optimization',
+          status: 'Good',
+          color: Colors.blue,
+        ),
+      );
     } else {
-      indicators.add(_HealthIndicator(
-        title: 'Cache Performance Issues',
-        description: 'Consider reviewing your caching strategy',
-        status: 'Warning',
-        color: Colors.orange,
-      ));
+      indicators.add(
+        _HealthIndicator(
+          title: 'Cache Performance Issues',
+          description: 'Consider reviewing your caching strategy',
+          status: 'Warning',
+          color: Colors.orange,
+        ),
+      );
     }
 
     // Storage Indicator
     if (metrics.totalSize < 50 * 1024 * 1024) {
       // < 50MB
-      indicators.add(_HealthIndicator(
-        title: 'Storage Usage Normal',
-        description: 'Cache storage is within recommended limits',
-        status: 'Optimal',
-        color: Colors.green,
-      ));
+      indicators.add(
+        _HealthIndicator(
+          title: 'Storage Usage Normal',
+          description: 'Cache storage is within recommended limits',
+          status: 'Optimal',
+          color: Colors.green,
+        ),
+      );
     } else if (metrics.totalSize < 200 * 1024 * 1024) {
       // < 200MB
-      indicators.add(_HealthIndicator(
-        title: 'Moderate Storage Usage',
-        description: 'Monitor storage growth and consider cleanup',
-        status: 'Monitor',
-        color: Colors.orange,
-      ));
+      indicators.add(
+        _HealthIndicator(
+          title: 'Moderate Storage Usage',
+          description: 'Monitor storage growth and consider cleanup',
+          status: 'Monitor',
+          color: Colors.orange,
+        ),
+      );
     } else {
-      indicators.add(_HealthIndicator(
-        title: 'High Storage Usage',
-        description: 'Consider implementing more aggressive cleanup policies',
-        status: 'Action Needed',
-        color: Colors.red,
-      ));
+      indicators.add(
+        _HealthIndicator(
+          title: 'High Storage Usage',
+          description: 'Consider implementing more aggressive cleanup policies',
+          status: 'Action Needed',
+          color: Colors.red,
+        ),
+      );
     }
 
     // Response Time Indicator
     final avgLoadTimeMs = metrics.averageLoadTime.inMicroseconds / 1000;
     if (avgLoadTimeMs < 10) {
-      indicators.add(_HealthIndicator(
-        title: 'Excellent Response Times',
-        description: 'Cache responses are very fast',
-        status: 'Excellent',
-        color: Colors.green,
-      ));
+      indicators.add(
+        _HealthIndicator(
+          title: 'Excellent Response Times',
+          description: 'Cache responses are very fast',
+          status: 'Excellent',
+          color: Colors.green,
+        ),
+      );
     } else if (avgLoadTimeMs < 50) {
-      indicators.add(_HealthIndicator(
-        title: 'Good Response Times',
-        description: 'Response times are acceptable',
-        status: 'Good',
-        color: Colors.blue,
-      ));
+      indicators.add(
+        _HealthIndicator(
+          title: 'Good Response Times',
+          description: 'Response times are acceptable',
+          status: 'Good',
+          color: Colors.blue,
+        ),
+      );
     } else {
-      indicators.add(_HealthIndicator(
-        title: 'Slow Response Times',
-        description: 'Consider optimizing cache operations',
-        status: 'Needs Attention',
-        color: Colors.orange,
-      ));
+      indicators.add(
+        _HealthIndicator(
+          title: 'Slow Response Times',
+          description: 'Consider optimizing cache operations',
+          status: 'Needs Attention',
+          color: Colors.orange,
+        ),
+      );
     }
 
     return indicators;
@@ -995,10 +1004,12 @@ class _MonitoringScreenState extends State<MonitoringScreen>
     final recommendations = <String>[];
 
     if (metrics.hitRate < 0.6) {
-      recommendations
-          .add('Consider increasing cache size or adjusting TTL values');
-      recommendations
-          .add('Review your caching keys to ensure optimal cache usage');
+      recommendations.add(
+        'Consider increasing cache size or adjusting TTL values',
+      );
+      recommendations.add(
+        'Review your caching keys to ensure optimal cache usage',
+      );
     }
 
     if (metrics.totalSize > 100 * 1024 * 1024) {
@@ -1012,15 +1023,18 @@ class _MonitoringScreenState extends State<MonitoringScreen>
     }
 
     if (metrics.evictionCount > metrics.totalEntries * 0.5) {
-      recommendations
-          .add('Increase cache capacity to reduce frequent evictions');
+      recommendations.add(
+        'Increase cache capacity to reduce frequent evictions',
+      );
     }
 
     if (recommendations.isEmpty) {
       recommendations.add(
-          'Your cache is performing well! Consider monitoring trends over time');
-      recommendations
-          .add('Great job! Keep monitoring to maintain optimal performance');
+        'Your cache is performing well! Consider monitoring trends over time',
+      );
+      recommendations.add(
+        'Great job! Keep monitoring to maintain optimal performance',
+      );
     }
 
     return recommendations;
@@ -1154,8 +1168,9 @@ class _ChartPainter extends CustomPainter {
 
   void _drawMetricLine(Canvas canvas, Size size, Paint paint) {
     final path = Path();
-    final animatedMetrics =
-        metrics.take((metrics.length * animation).round()).toList();
+    final animatedMetrics = metrics
+        .take((metrics.length * animation).round())
+        .toList();
 
     if (animatedMetrics.length < 2) return;
 
@@ -1173,7 +1188,8 @@ class _ChartPainter extends CustomPainter {
     }
 
     // Color the line based on performance
-    final averageValue = animatedMetrics
+    final averageValue =
+        animatedMetrics
             .map((m) => _getMetricValue(m, selectedMetric))
             .reduce((a, b) => a + b) /
         animatedMetrics.length;
@@ -1183,8 +1199,9 @@ class _ChartPainter extends CustomPainter {
   }
 
   void _drawDataPoints(Canvas canvas, Size size) {
-    final animatedMetrics =
-        metrics.take((metrics.length * animation).round()).toList();
+    final animatedMetrics = metrics
+        .take((metrics.length * animation).round())
+        .toList();
 
     for (int i = 0; i < animatedMetrics.length; i++) {
       final metric = animatedMetrics[i];
@@ -1206,13 +1223,19 @@ class _ChartPainter extends CustomPainter {
         return metric.hitRate;
       case 'Storage Usage':
         return math.min(
-            metric.totalSize / (100 * 1024 * 1024), 1.0); // Normalize to 100MB
+          metric.totalSize / (100 * 1024 * 1024),
+          1.0,
+        ); // Normalize to 100MB
       case 'Response Time':
-        return math.min(metric.averageLoadTime.inMicroseconds / 100000,
-            1.0); // Normalize to 100ms
+        return math.min(
+          metric.averageLoadTime.inMicroseconds / 100000,
+          1.0,
+        ); // Normalize to 100ms
       case 'Throughput':
-        return math.min((metric.hitCount + metric.missCount) / 1000,
-            1.0); // Normalize to 1000 requests
+        return math.min(
+          (metric.hitCount + metric.missCount) / 1000,
+          1.0,
+        ); // Normalize to 1000 requests
       case 'Error Rate':
         return metric.missRate;
       default:

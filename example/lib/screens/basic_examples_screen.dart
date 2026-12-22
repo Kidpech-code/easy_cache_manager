@@ -63,9 +63,9 @@ class _BasicExamplesScreenState extends State<BasicExamplesScreen> {
           children: [
             Text(
               'Basic Caching Examples',
-              style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                    fontWeight: FontWeight.bold,
-                  ),
+              style: Theme.of(
+                context,
+              ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 16),
             Wrap(
@@ -183,8 +183,9 @@ class _BasicExamplesScreenState extends State<BasicExamplesScreen> {
       margin: const EdgeInsets.only(bottom: 12),
       child: ExpansionTile(
         leading: CircleAvatar(
-          backgroundColor:
-              result.isSuccess ? CustomColors.success : CustomColors.danger,
+          backgroundColor: result.isSuccess
+              ? CustomColors.success
+              : CustomColors.danger,
           foregroundColor: Colors.white,
           child: Icon(result.isSuccess ? Icons.check : Icons.error),
         ),
@@ -209,8 +210,8 @@ class _BasicExamplesScreenState extends State<BasicExamplesScreen> {
                   Text(
                     'Description:',
                     style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                          fontWeight: FontWeight.bold,
-                        ),
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                   const SizedBox(height: 4),
                   Text(result.description!),
@@ -219,8 +220,8 @@ class _BasicExamplesScreenState extends State<BasicExamplesScreen> {
                 Text(
                   'Details:',
                   style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                        fontWeight: FontWeight.bold,
-                      ),
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
                 const SizedBox(height: 4),
                 Container(
@@ -255,7 +256,8 @@ class _BasicExamplesScreenState extends State<BasicExamplesScreen> {
       // Store a simple string by putting it as JSON
       const url = 'cache://example_string';
       final data = {
-        'message': 'Hello, Easy Cache Manager! This is a simple string example.'
+        'message':
+            'Hello, Easy Cache Manager! This is a simple string example.',
       };
 
       // For demo purposes, we'll show how string data can be cached
@@ -270,7 +272,8 @@ class _BasicExamplesScreenState extends State<BasicExamplesScreen> {
         title: 'Simple String Cache',
         description:
             'Demonstrated string-like data caching using cache management features',
-        details: 'Data: ${data['message']}\n'
+        details:
+            'Data: ${data['message']}\n'
             'Cache key: "$url"\n'
             'Already cached: $exists\n'
             'Operation time: ${stopwatch.elapsedMicroseconds}μs\n'
@@ -286,11 +289,13 @@ class _BasicExamplesScreenState extends State<BasicExamplesScreen> {
       });
     } catch (e) {
       setState(() {
-        _results.add(_ExampleResult(
-          title: 'Simple String Cache - ERROR',
-          details: 'Error: $e',
-          isSuccess: false,
-        ));
+        _results.add(
+          _ExampleResult(
+            title: 'Simple String Cache - ERROR',
+            details: 'Error: $e',
+            isSuccess: false,
+          ),
+        );
         _isLoading = false;
       });
     }
@@ -315,7 +320,8 @@ class _BasicExamplesScreenState extends State<BasicExamplesScreen> {
           title: 'JSON Data Cache',
           description:
               'Successfully fetched and cached real JSON data from JSONPlaceholder API',
-          details: 'URL: $url\n'
+          details:
+              'URL: $url\n'
               'Title: ${data['title']}\n'
               'Body: ${data['body']?.toString().substring(0, 50)}...\n'
               'User ID: ${data['userId']}\n'
@@ -339,7 +345,8 @@ class _BasicExamplesScreenState extends State<BasicExamplesScreen> {
           title: 'JSON Data Cache (Network Error)',
           description:
               'Network request failed - demonstrating offline cache behavior',
-          details: 'URL: $url\n'
+          details:
+              'URL: $url\n'
               'Network Error: ${networkError.toString()}\n'
               'Cached version available: $exists\n'
               'This demonstrates offline capability when network fails',
@@ -354,11 +361,13 @@ class _BasicExamplesScreenState extends State<BasicExamplesScreen> {
       }
     } catch (e) {
       setState(() {
-        _results.add(_ExampleResult(
-          title: 'JSON Data Cache - ERROR',
-          details: 'Error: $e',
-          isSuccess: false,
-        ));
+        _results.add(
+          _ExampleResult(
+            title: 'JSON Data Cache - ERROR',
+            details: 'Error: $e',
+            isSuccess: false,
+          ),
+        );
         _isLoading = false;
       });
     }
@@ -383,7 +392,8 @@ class _BasicExamplesScreenState extends State<BasicExamplesScreen> {
           title: 'Binary Data Cache',
           description:
               'Successfully fetched and cached binary image data from Picsum',
-          details: 'URL: $url\n'
+          details:
+              'URL: $url\n'
               'Data size: ${data.length} bytes (${_formatBytes(data.length)})\n'
               'Load time: ${stopwatch.elapsedMilliseconds}ms\n'
               'Data type: Binary/Image (JPEG)\n'
@@ -405,7 +415,8 @@ class _BasicExamplesScreenState extends State<BasicExamplesScreen> {
           title: 'Binary Data Cache (Network Error)',
           description:
               'Network request failed - demonstrating binary cache behavior',
-          details: 'URL: $url\n'
+          details:
+              'URL: $url\n'
               'Network Error: ${networkError.toString()}\n'
               'Cached version available: $exists\n'
               'Binary cache ready for offline use',
@@ -420,11 +431,13 @@ class _BasicExamplesScreenState extends State<BasicExamplesScreen> {
       }
     } catch (e) {
       setState(() {
-        _results.add(_ExampleResult(
-          title: 'Binary Data Cache - ERROR',
-          details: 'Error: $e',
-          isSuccess: false,
-        ));
+        _results.add(
+          _ExampleResult(
+            title: 'Binary Data Cache - ERROR',
+            details: 'Error: $e',
+            isSuccess: false,
+          ),
+        );
         _isLoading = false;
       });
     }
@@ -461,7 +474,8 @@ class _BasicExamplesScreenState extends State<BasicExamplesScreen> {
           title: 'Cache with TTL',
           description:
               'Demonstrated Time-To-Live cache expiration with real API data',
-          details: 'URL: $url\n'
+          details:
+              'URL: $url\n'
               'Max Age: ${maxAge.inSeconds} seconds\n'
               'First fetch title: "${data1['title']}"\n'
               'Cached after first fetch: $exists\n'
@@ -481,7 +495,8 @@ class _BasicExamplesScreenState extends State<BasicExamplesScreen> {
         final result = _ExampleResult(
           title: 'Cache with TTL (Network Error)',
           description: 'Network error during TTL demonstration',
-          details: 'URL: $url\n'
+          details:
+              'URL: $url\n'
               'Max Age: ${maxAge.inSeconds} seconds\n'
               'Error: ${networkError.toString()}\n'
               'TTL functionality requires network access for this demo',
@@ -496,11 +511,13 @@ class _BasicExamplesScreenState extends State<BasicExamplesScreen> {
       }
     } catch (e) {
       setState(() {
-        _results.add(_ExampleResult(
-          title: 'Cache with TTL - ERROR',
-          details: 'Error: $e',
-          isSuccess: false,
-        ));
+        _results.add(
+          _ExampleResult(
+            title: 'Cache with TTL - ERROR',
+            details: 'Error: $e',
+            isSuccess: false,
+          ),
+        );
         _isLoading = false;
       });
     }
@@ -536,7 +553,8 @@ class _BasicExamplesScreenState extends State<BasicExamplesScreen> {
         title: 'Offline Mode',
         description:
             'Demonstrated offline data availability and cache management',
-        details: 'Post data cached: $exists1\n'
+        details:
+            'Post data cached: $exists1\n'
             'User data cached: $exists2\n'
             'Total cached items: ${allKeys.length}\n'
             'Sample cached URLs:\n  ${allKeys.take(3).join('\n  ')}\n'
@@ -553,11 +571,13 @@ class _BasicExamplesScreenState extends State<BasicExamplesScreen> {
       });
     } catch (e) {
       setState(() {
-        _results.add(_ExampleResult(
-          title: 'Offline Mode - ERROR',
-          details: 'Error: $e',
-          isSuccess: false,
-        ));
+        _results.add(
+          _ExampleResult(
+            title: 'Offline Mode - ERROR',
+            details: 'Error: $e',
+            isSuccess: false,
+          ),
+        );
         _isLoading = false;
       });
     }
@@ -577,8 +597,9 @@ class _BasicExamplesScreenState extends State<BasicExamplesScreen> {
       try {
         const testUrl = 'https://jsonplaceholder.typicode.com/posts/4';
         await cache.getJson(testUrl); // This will either hit cache or fetch
-        await cache
-            .contains('nonexistent_key'); // This might affect internal stats
+        await cache.contains(
+          'nonexistent_key',
+        ); // This might affect internal stats
 
         // Get updated statistics
         final updatedStats = await cache.getStats();
@@ -589,7 +610,8 @@ class _BasicExamplesScreenState extends State<BasicExamplesScreen> {
           title: 'Cache Statistics',
           description:
               'Retrieved and demonstrated comprehensive cache statistics',
-          details: 'Initial Statistics:\n'
+          details:
+              'Initial Statistics:\n'
               '  Total entries: ${initialStats.totalEntries}\n'
               '  Hit count: ${initialStats.hitCount}\n'
               '  Miss count: ${initialStats.missCount}\n'
@@ -616,7 +638,8 @@ class _BasicExamplesScreenState extends State<BasicExamplesScreen> {
         final result = _ExampleResult(
           title: 'Cache Statistics',
           description: 'Retrieved initial cache statistics (operations failed)',
-          details: 'Initial Statistics:\n'
+          details:
+              'Initial Statistics:\n'
               '  Total entries: ${initialStats.totalEntries}\n'
               '  Hit count: ${initialStats.hitCount}\n'
               '  Miss count: ${initialStats.missCount}\n'
@@ -636,11 +659,13 @@ class _BasicExamplesScreenState extends State<BasicExamplesScreen> {
       }
     } catch (e) {
       setState(() {
-        _results.add(_ExampleResult(
-          title: 'Cache Statistics - ERROR',
-          details: 'Error: $e',
-          isSuccess: false,
-        ));
+        _results.add(
+          _ExampleResult(
+            title: 'Cache Statistics - ERROR',
+            details: 'Error: $e',
+            isSuccess: false,
+          ),
+        );
         _isLoading = false;
       });
     }

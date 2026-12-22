@@ -1,3 +1,44 @@
+## 0.3.0 - 2026-12-22
+
+### Breaking changes
+- HTTP cache boxes moved from the documents directory (backed up to iCloud on
+  iOS) to the app cache directory. Old boxes in the documents directory are
+  deleted on first start; the HTTP cache starts empty once.
+- The package no longer calls `Hive.init`/`Hive.initFlutter` and so no longer
+  changes the app's Hive home directory. Apps using Hive must initialize it.
+- `maxCacheSize` and `maxCacheEntries` are enforced: the oldest entries are
+  evicted after a write. `HiveCacheStorage` takes both as constructor
+  arguments; `CacheManager` passes its config values.
+- `CacheManager` makes no connectivity probe by default (it previously sent a
+  request to google.com on every cache miss, using the web implementation on
+  all platforms). On web, `NetworkInfo()` now reports online instead of
+  failing a CORS-blocked probe.
+- `EncryptionType.aes256` throws `UnsupportedError` instead of returning
+  plaintext. `CacheEncryptionUtils`, `EncryptionType`, and
+  `AdvancedCacheConfig.enableEncryption`/`encryptionKey` are deprecated.
+  Docs no longer claim encryption.
+- A Hive adapter already registered on typeId 0 or 1 throws `StateError`.
+
+### Fixed
+- `getJson` threw a `TypeError` for cached JSON after an app restart (Hive
+  returns `Map<dynamic, dynamic>`), including the offline and stale paths.
+- URLs and keys longer than 255 UTF-8 bytes could not be cached; such keys
+  are now stored under a SHA-256 hash. Shorter keys are unchanged.
+- A failed cache write no longer turns a successful fetch into a failure.
+- An unreadable cache box is recreated instead of breaking every call.
+- `SimpleCacheStorage` no longer stores its data in the temp directory when
+  `CacheManager` was initialized first.
+- `statusCode` and `contentType` metadata were dropped on write.
+- `cleanup()` subtracted removed sizes twice from the stats.
+- `CacheEncryptionUtils.generateKey` used one repeated non-random byte; it now
+  uses `Random.secure`.
+- `CacheManager.dispose()` closes the HTTP client and storage it created.
+
+### Changed
+- Removed unused dependencies `path`, `universal_io`, `json_annotation`,
+  `logging` and unused dev dependencies; `flutter_lints` ^6.0.0.
+- Coverage data and internal reports are no longer published.
+
 ## 0.2.1 - 2026-09-26
 
 ### Security

@@ -130,8 +130,8 @@ class _CustomScenariosScreenState extends State<CustomScenariosScreen>
                 Text(
                   'Select Your Experience Level',
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.bold,
-                      ),
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
               ],
             ),
@@ -168,10 +168,7 @@ class _CustomScenariosScreenState extends State<CustomScenariosScreen>
             const SizedBox(height: 8),
             Text(
               _getUserLevelDescription(_selectedUserLevel),
-              style: TextStyle(
-                color: Colors.grey[600],
-                fontSize: 12,
-              ),
+              style: TextStyle(color: Colors.grey[600], fontSize: 12),
             ),
           ],
         ),
@@ -199,10 +196,8 @@ class _CustomScenariosScreenState extends State<CustomScenariosScreen>
                         const SizedBox(width: 8),
                         Text(
                           'Real-World Caching Scenarios',
-                          style:
-                              Theme.of(context).textTheme.titleMedium?.copyWith(
-                                    fontWeight: FontWeight.bold,
-                                  ),
+                          style: Theme.of(context).textTheme.titleMedium
+                              ?.copyWith(fontWeight: FontWeight.bold),
                         ),
                       ],
                     ),
@@ -221,8 +216,11 @@ class _CustomScenariosScreenState extends State<CustomScenariosScreen>
                       ),
                       child: Row(
                         children: [
-                          Icon(Icons.tips_and_updates,
-                              color: Colors.amber[700], size: 20),
+                          Icon(
+                            Icons.tips_and_updates,
+                            color: Colors.amber[700],
+                            size: 20,
+                          ),
                           const SizedBox(width: 8),
                           Expanded(
                             child: Text(
@@ -254,9 +252,9 @@ class _CustomScenariosScreenState extends State<CustomScenariosScreen>
       children: [
         Text(
           'Available Scenarios',
-          style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                fontWeight: FontWeight.bold,
-              ),
+          style: Theme.of(
+            context,
+          ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
         ),
         const SizedBox(height: 8),
         GridView.builder(
@@ -303,8 +301,11 @@ class _CustomScenariosScreenState extends State<CustomScenariosScreen>
                         color: scenario.color.withValues(alpha: 0.1),
                         borderRadius: BorderRadius.circular(8),
                       ),
-                      child:
-                          Icon(scenario.icon, color: scenario.color, size: 20),
+                      child: Icon(
+                        scenario.icon,
+                        color: scenario.color,
+                        size: 20,
+                      ),
                     ),
                     const SizedBox(width: 12),
                     Expanded(
@@ -332,43 +333,39 @@ class _CustomScenariosScreenState extends State<CustomScenariosScreen>
                       ),
                     ),
                     if (hasResult)
-                      Icon(Icons.check_circle,
-                          color: Colors.green[600], size: 20),
+                      Icon(
+                        Icons.check_circle,
+                        color: Colors.green[600],
+                        size: 20,
+                      ),
                   ],
                 ),
                 const SizedBox(height: 12),
                 Text(
                   scenario.description,
-                  style: TextStyle(
-                    fontSize: 12,
-                    color: Colors.grey[600],
-                  ),
+                  style: TextStyle(fontSize: 12, color: Colors.grey[600]),
                   maxLines: _selectedUserLevel == 'Beginner' ? 3 : 4,
                   overflow: TextOverflow.ellipsis,
                 ),
                 const Spacer(),
                 Row(
                   children: [
-                    Icon(
-                      Icons.business,
-                      size: 14,
-                      color: Colors.grey[500],
-                    ),
+                    Icon(Icons.business, size: 14, color: Colors.grey[500]),
                     const SizedBox(width: 4),
                     Text(
                       scenario.industry,
-                      style: TextStyle(
-                        fontSize: 10,
-                        color: Colors.grey[500],
-                      ),
+                      style: TextStyle(fontSize: 10, color: Colors.grey[500]),
                     ),
                     const Spacer(),
                     Container(
                       padding: const EdgeInsets.symmetric(
-                          horizontal: 8, vertical: 2),
+                        horizontal: 8,
+                        vertical: 2,
+                      ),
                       decoration: BoxDecoration(
-                        color: _getComplexityColor(scenario.complexity)
-                            .withValues(alpha: 0.1),
+                        color: _getComplexityColor(
+                          scenario.complexity,
+                        ).withValues(alpha: 0.1),
                         borderRadius: BorderRadius.circular(8),
                       ),
                       child: Text(
@@ -423,19 +420,16 @@ class _CustomScenariosScreenState extends State<CustomScenariosScreen>
                 Text(
                   'Running: ${_currentExecution!.scenarioName}',
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.bold,
-                        color: Colors.blue[800],
-                      ),
+                    fontWeight: FontWeight.bold,
+                    color: Colors.blue[800],
+                  ),
                 ),
               ],
             ),
             const SizedBox(height: 12),
             Text(
               _currentExecution!.currentStep,
-              style: TextStyle(
-                color: Colors.blue[700],
-                fontSize: 13,
-              ),
+              style: TextStyle(color: Colors.blue[700], fontSize: 13),
             ),
             const SizedBox(height: 12),
             AnimatedBuilder(
@@ -451,10 +445,7 @@ class _CustomScenariosScreenState extends State<CustomScenariosScreen>
             const SizedBox(height: 8),
             Text(
               'Step ${_currentExecution!.currentStepNumber} of ${_currentExecution!.totalSteps}',
-              style: TextStyle(
-                color: Colors.blue[600],
-                fontSize: 12,
-              ),
+              style: TextStyle(color: Colors.blue[600], fontSize: 12),
             ),
           ],
         ),
@@ -482,10 +473,8 @@ class _CustomScenariosScreenState extends State<CustomScenariosScreen>
                         const SizedBox(width: 8),
                         Text(
                           'Scenario Results',
-                          style:
-                              Theme.of(context).textTheme.titleMedium?.copyWith(
-                                    fontWeight: FontWeight.bold,
-                                  ),
+                          style: Theme.of(context).textTheme.titleMedium
+                              ?.copyWith(fontWeight: FontWeight.bold),
                         ),
                         const Spacer(),
                         TextButton.icon(
@@ -511,9 +500,11 @@ class _CustomScenariosScreenState extends State<CustomScenariosScreen>
 
   Widget _buildResultsOverview() {
     final totalScenarios = _scenarioResults.length;
-    final successfulScenarios =
-        _scenarioResults.values.where((r) => r.successRate >= 0.8).length;
-    final averageSuccess = _scenarioResults.values
+    final successfulScenarios = _scenarioResults.values
+        .where((r) => r.successRate >= 0.8)
+        .length;
+    final averageSuccess =
+        _scenarioResults.values
             .map((r) => r.successRate)
             .reduce((a, b) => a + b) /
         totalScenarios;
@@ -560,7 +551,11 @@ class _CustomScenariosScreenState extends State<CustomScenariosScreen>
   }
 
   Widget _buildOverviewMetric(
-      String label, String value, IconData icon, Color color) {
+    String label,
+    String value,
+    IconData icon,
+    Color color,
+  ) {
     return Column(
       children: [
         Icon(icon, color: color, size: 24),
@@ -575,10 +570,7 @@ class _CustomScenariosScreenState extends State<CustomScenariosScreen>
         ),
         Text(
           label,
-          style: TextStyle(
-            fontSize: 11,
-            color: Colors.grey[700],
-          ),
+          style: TextStyle(fontSize: 11, color: Colors.grey[700]),
           textAlign: TextAlign.center,
         ),
       ],
@@ -624,8 +616,10 @@ class _CustomScenariosScreenState extends State<CustomScenariosScreen>
                 ),
               ),
               Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 6,
+                ),
                 decoration: BoxDecoration(
                   color: successColor,
                   borderRadius: BorderRadius.circular(16),
@@ -679,41 +673,40 @@ class _CustomScenariosScreenState extends State<CustomScenariosScreen>
           ],
           Text(
             result.summary,
-            style: TextStyle(
-              color: Colors.grey[700],
-              fontSize: 13,
-            ),
+            style: TextStyle(color: Colors.grey[700], fontSize: 13),
           ),
           if (result.recommendations.isNotEmpty) ...[
             const SizedBox(height: 8),
-            ...result.recommendations.map((rec) => Padding(
-                  padding: const EdgeInsets.only(bottom: 4),
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Container(
-                        margin: const EdgeInsets.only(top: 6),
-                        width: 4,
-                        height: 4,
-                        decoration: BoxDecoration(
+            ...result.recommendations.map(
+              (rec) => Padding(
+                padding: const EdgeInsets.only(bottom: 4),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Container(
+                      margin: const EdgeInsets.only(top: 6),
+                      width: 4,
+                      height: 4,
+                      decoration: BoxDecoration(
+                        color: Colors.grey[600],
+                        shape: BoxShape.circle,
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        rec,
+                        style: TextStyle(
+                          fontSize: 12,
                           color: Colors.grey[600],
-                          shape: BoxShape.circle,
+                          fontStyle: FontStyle.italic,
                         ),
                       ),
-                      const SizedBox(width: 8),
-                      Expanded(
-                        child: Text(
-                          rec,
-                          style: TextStyle(
-                            fontSize: 12,
-                            color: Colors.grey[600],
-                            fontStyle: FontStyle.italic,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                )),
+                    ),
+                  ],
+                ),
+              ),
+            ),
           ],
         ],
       ),
@@ -727,18 +720,9 @@ class _CustomScenariosScreenState extends State<CustomScenariosScreen>
         const SizedBox(height: 4),
         Text(
           value,
-          style: const TextStyle(
-            fontWeight: FontWeight.bold,
-            fontSize: 14,
-          ),
+          style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
         ),
-        Text(
-          label,
-          style: TextStyle(
-            fontSize: 10,
-            color: Colors.grey[600],
-          ),
-        ),
+        Text(label, style: TextStyle(fontSize: 10, color: Colors.grey[600])),
       ],
     );
   }
@@ -759,8 +743,8 @@ class _CustomScenariosScreenState extends State<CustomScenariosScreen>
                 Text(
                   'Best Practices & Insights',
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.bold,
-                      ),
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
               ],
             ),
@@ -889,12 +873,22 @@ class _CustomScenariosScreenState extends State<CustomScenariosScreen>
 
       stopwatch.stop();
 
-      final successRate =
-          errors == 0 ? 1.0 : math.max(0.0, 1.0 - (errors / totalOps));
-      final summary =
-          _generateSummary(scenario, totalOps, hits, errors, successRate);
-      final recommendations =
-          _generateRecommendations(scenario, successRate, hits, totalOps);
+      final successRate = errors == 0
+          ? 1.0
+          : math.max(0.0, 1.0 - (errors / totalOps));
+      final summary = _generateSummary(
+        scenario,
+        totalOps,
+        hits,
+        errors,
+        successRate,
+      );
+      final recommendations = _generateRecommendations(
+        scenario,
+        successRate,
+        hits,
+        totalOps,
+      );
 
       final finalResult = result.copyWith(
         totalOperations: totalOps,
@@ -1000,21 +994,24 @@ class _CustomScenariosScreenState extends State<CustomScenariosScreen>
 
   void _exportScenarioResults() {
     final export = _scenarioResults.entries
-        .map((entry) => {
-              'scenario': entry.key,
-              'success_rate': entry.value.successRate,
-              'total_operations': entry.value.totalOperations,
-              'cache_hits': entry.value.cacheHits,
-              'errors': entry.value.errors,
-              'duration_seconds': entry.value.executionTime.inSeconds,
-              'summary': entry.value.summary,
-            })
+        .map(
+          (entry) => {
+            'scenario': entry.key,
+            'success_rate': entry.value.successRate,
+            'total_operations': entry.value.totalOperations,
+            'cache_hits': entry.value.cacheHits,
+            'errors': entry.value.errors,
+            'duration_seconds': entry.value.executionTime.inSeconds,
+            'summary': entry.value.summary,
+          },
+        )
         .toList();
 
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content:
-            Text('Would export ${_scenarioResults.length} scenario results'),
+        content: Text(
+          'Would export ${_scenarioResults.length} scenario results',
+        ),
         action: SnackBarAction(
           label: 'View',
           onPressed: () {
@@ -1025,8 +1022,10 @@ class _CustomScenariosScreenState extends State<CustomScenariosScreen>
                 content: SingleChildScrollView(
                   child: Text(
                     export.map((e) => e.toString()).join('\n\n'),
-                    style:
-                        const TextStyle(fontFamily: 'monospace', fontSize: 11),
+                    style: const TextStyle(
+                      fontFamily: 'monospace',
+                      fontSize: 11,
+                    ),
                   ),
                 ),
                 actions: [
@@ -1109,14 +1108,38 @@ class _CustomScenariosScreenState extends State<CustomScenariosScreen>
         icon: Icons.shopping_cart,
         color: Colors.green,
         steps: [
-          _ScenarioStep('read', 'Load product catalog', 'product', 20, 50,
-              'Loading 20 popular products'),
-          _ScenarioStep('read', 'Load user reviews', 'review', 15, 30,
-              'Fetching customer reviews'),
-          _ScenarioStep('write', 'Save to cart', 'cart', 5, 10,
-              'Adding items to shopping cart'),
-          _ScenarioStep('read', 'Load cart items', 'cart', 3, 20,
-              'Displaying cart contents'),
+          _ScenarioStep(
+            'read',
+            'Load product catalog',
+            'product',
+            20,
+            50,
+            'Loading 20 popular products',
+          ),
+          _ScenarioStep(
+            'read',
+            'Load user reviews',
+            'review',
+            15,
+            30,
+            'Fetching customer reviews',
+          ),
+          _ScenarioStep(
+            'write',
+            'Save to cart',
+            'cart',
+            5,
+            10,
+            'Adding items to shopping cart',
+          ),
+          _ScenarioStep(
+            'read',
+            'Load cart items',
+            'cart',
+            3,
+            20,
+            'Displaying cart contents',
+          ),
         ],
       ),
 
@@ -1130,14 +1153,38 @@ class _CustomScenariosScreenState extends State<CustomScenariosScreen>
         icon: Icons.fitness_center,
         color: Colors.pink,
         steps: [
-          _ScenarioStep('write', 'Save workout plan', 'workout', 10, 20,
-              'Saving workout plans'),
-          _ScenarioStep('read', 'Load workout plan', 'workout', 10, 20,
-              'Loading workout plans'),
-          _ScenarioStep('write', 'Save nutrition log', 'nutrition', 10, 20,
-              'Saving nutrition logs'),
-          _ScenarioStep('read', 'Load nutrition log', 'nutrition', 10, 20,
-              'Loading nutrition logs'),
+          _ScenarioStep(
+            'write',
+            'Save workout plan',
+            'workout',
+            10,
+            20,
+            'Saving workout plans',
+          ),
+          _ScenarioStep(
+            'read',
+            'Load workout plan',
+            'workout',
+            10,
+            20,
+            'Loading workout plans',
+          ),
+          _ScenarioStep(
+            'write',
+            'Save nutrition log',
+            'nutrition',
+            10,
+            20,
+            'Saving nutrition logs',
+          ),
+          _ScenarioStep(
+            'read',
+            'Load nutrition log',
+            'nutrition',
+            10,
+            20,
+            'Loading nutrition logs',
+          ),
         ],
       ),
 
@@ -1151,14 +1198,38 @@ class _CustomScenariosScreenState extends State<CustomScenariosScreen>
         icon: Icons.school,
         color: Colors.indigo,
         steps: [
-          _ScenarioStep('write', 'Save course content', 'course', 5, 30,
-              'Saving course materials'),
-          _ScenarioStep('read', 'Load course content', 'course', 5, 30,
-              'Loading course materials'),
-          _ScenarioStep('write', 'Save quiz result', 'quiz', 5, 20,
-              'Saving quiz results'),
-          _ScenarioStep('read', 'Load quiz result', 'quiz', 5, 20,
-              'Loading quiz results'),
+          _ScenarioStep(
+            'write',
+            'Save course content',
+            'course',
+            5,
+            30,
+            'Saving course materials',
+          ),
+          _ScenarioStep(
+            'read',
+            'Load course content',
+            'course',
+            5,
+            30,
+            'Loading course materials',
+          ),
+          _ScenarioStep(
+            'write',
+            'Save quiz result',
+            'quiz',
+            5,
+            20,
+            'Saving quiz results',
+          ),
+          _ScenarioStep(
+            'read',
+            'Load quiz result',
+            'quiz',
+            5,
+            20,
+            'Loading quiz results',
+          ),
         ],
       ),
 
@@ -1172,14 +1243,38 @@ class _CustomScenariosScreenState extends State<CustomScenariosScreen>
         icon: Icons.chat,
         color: Colors.lightBlue,
         steps: [
-          _ScenarioStep('write', 'Save messages', 'message', 20, 10,
-              'Saving chat messages'),
-          _ScenarioStep('read', 'Load messages', 'message', 20, 10,
-              'Loading chat messages'),
-          _ScenarioStep('write', 'Save user status', 'status', 10, 10,
-              'Saving user status'),
-          _ScenarioStep('read', 'Load user status', 'status', 10, 10,
-              'Loading user status'),
+          _ScenarioStep(
+            'write',
+            'Save messages',
+            'message',
+            20,
+            10,
+            'Saving chat messages',
+          ),
+          _ScenarioStep(
+            'read',
+            'Load messages',
+            'message',
+            20,
+            10,
+            'Loading chat messages',
+          ),
+          _ScenarioStep(
+            'write',
+            'Save user status',
+            'status',
+            10,
+            10,
+            'Saving user status',
+          ),
+          _ScenarioStep(
+            'read',
+            'Load user status',
+            'status',
+            10,
+            10,
+            'Loading user status',
+          ),
         ],
       ),
 
@@ -1193,14 +1288,38 @@ class _CustomScenariosScreenState extends State<CustomScenariosScreen>
         icon: Icons.flight,
         color: Colors.deepPurple,
         steps: [
-          _ScenarioStep('write', 'Save flight search', 'flight', 5, 40,
-              'Saving flight search results'),
-          _ScenarioStep('read', 'Load flight search', 'flight', 5, 40,
-              'Loading flight search results'),
-          _ScenarioStep('write', 'Save itinerary', 'itinerary', 5, 30,
-              'Saving user itineraries'),
-          _ScenarioStep('read', 'Load itinerary', 'itinerary', 5, 30,
-              'Loading user itineraries'),
+          _ScenarioStep(
+            'write',
+            'Save flight search',
+            'flight',
+            5,
+            40,
+            'Saving flight search results',
+          ),
+          _ScenarioStep(
+            'read',
+            'Load flight search',
+            'flight',
+            5,
+            40,
+            'Loading flight search results',
+          ),
+          _ScenarioStep(
+            'write',
+            'Save itinerary',
+            'itinerary',
+            5,
+            30,
+            'Saving user itineraries',
+          ),
+          _ScenarioStep(
+            'read',
+            'Load itinerary',
+            'itinerary',
+            5,
+            30,
+            'Loading user itineraries',
+          ),
         ],
       ),
 
@@ -1214,14 +1333,38 @@ class _CustomScenariosScreenState extends State<CustomScenariosScreen>
         icon: Icons.emoji_events,
         color: Colors.amber,
         steps: [
-          _ScenarioStep('write', 'Save leaderboard', 'leaderboard', 10, 20,
-              'Saving leaderboard data'),
-          _ScenarioStep('read', 'Load leaderboard', 'leaderboard', 10, 20,
-              'Loading leaderboard data'),
-          _ScenarioStep('write', 'Save player stats', 'stats', 10, 20,
-              'Saving player stats'),
-          _ScenarioStep('read', 'Load player stats', 'stats', 10, 20,
-              'Loading player stats'),
+          _ScenarioStep(
+            'write',
+            'Save leaderboard',
+            'leaderboard',
+            10,
+            20,
+            'Saving leaderboard data',
+          ),
+          _ScenarioStep(
+            'read',
+            'Load leaderboard',
+            'leaderboard',
+            10,
+            20,
+            'Loading leaderboard data',
+          ),
+          _ScenarioStep(
+            'write',
+            'Save player stats',
+            'stats',
+            10,
+            20,
+            'Saving player stats',
+          ),
+          _ScenarioStep(
+            'read',
+            'Load player stats',
+            'stats',
+            10,
+            20,
+            'Loading player stats',
+          ),
         ],
       ),
 
@@ -1235,14 +1378,38 @@ class _CustomScenariosScreenState extends State<CustomScenariosScreen>
         icon: Icons.people,
         color: Colors.blue,
         steps: [
-          _ScenarioStep('read', 'Load news feed', 'feed', 25, 40,
-              'Fetching latest posts'),
-          _ScenarioStep('read', 'Load user profiles', 'profile', 10, 60,
-              'Loading friend profiles'),
           _ScenarioStep(
-              'write', 'Cache new posts', 'post', 8, 20, 'Saving new content'),
-          _ScenarioStep('read', 'Load notifications', 'notification', 12, 25,
-              'Checking notifications'),
+            'read',
+            'Load news feed',
+            'feed',
+            25,
+            40,
+            'Fetching latest posts',
+          ),
+          _ScenarioStep(
+            'read',
+            'Load user profiles',
+            'profile',
+            10,
+            60,
+            'Loading friend profiles',
+          ),
+          _ScenarioStep(
+            'write',
+            'Cache new posts',
+            'post',
+            8,
+            20,
+            'Saving new content',
+          ),
+          _ScenarioStep(
+            'read',
+            'Load notifications',
+            'notification',
+            12,
+            25,
+            'Checking notifications',
+          ),
         ],
       ),
 
@@ -1258,16 +1425,46 @@ class _CustomScenariosScreenState extends State<CustomScenariosScreen>
           icon: Icons.newspaper,
           color: Colors.orange,
           steps: [
-            _ScenarioStep('read', 'Load trending articles', 'trending', 30, 45,
-                'Fetching popular news'),
-            _ScenarioStep('read', 'Load article content', 'article', 40, 80,
-                'Loading full articles'),
-            _ScenarioStep('read', 'Load comments', 'comment', 35, 35,
-                'Displaying reader comments'),
-            _ScenarioStep('write', 'Cache recommendations', 'recommendation',
-                20, 60, 'Generating personalized content'),
-            _ScenarioStep('update', 'Update view counts', 'viewcount', 25, 15,
-                'Tracking article popularity'),
+            _ScenarioStep(
+              'read',
+              'Load trending articles',
+              'trending',
+              30,
+              45,
+              'Fetching popular news',
+            ),
+            _ScenarioStep(
+              'read',
+              'Load article content',
+              'article',
+              40,
+              80,
+              'Loading full articles',
+            ),
+            _ScenarioStep(
+              'read',
+              'Load comments',
+              'comment',
+              35,
+              35,
+              'Displaying reader comments',
+            ),
+            _ScenarioStep(
+              'write',
+              'Cache recommendations',
+              'recommendation',
+              20,
+              60,
+              'Generating personalized content',
+            ),
+            _ScenarioStep(
+              'update',
+              'Update view counts',
+              'viewcount',
+              25,
+              15,
+              'Tracking article popularity',
+            ),
           ],
         ),
         _CustomScenario(
@@ -1280,16 +1477,46 @@ class _CustomScenariosScreenState extends State<CustomScenariosScreen>
           icon: Icons.account_balance,
           color: Colors.teal,
           steps: [
-            _ScenarioStep('read', 'Load account balance', 'balance', 15, 100,
-                'Fetching current balance'),
-            _ScenarioStep('read', 'Load transaction history', 'transaction', 50,
-                120, 'Loading recent transactions'),
-            _ScenarioStep('write', 'Cache security tokens', 'token', 10, 30,
-                'Storing authentication data'),
-            _ScenarioStep('read', 'Load account statements', 'statement', 20,
-                90, 'Retrieving monthly statements'),
-            _ScenarioStep('update', 'Update last login', 'login', 5, 25,
-                'Recording login activity'),
+            _ScenarioStep(
+              'read',
+              'Load account balance',
+              'balance',
+              15,
+              100,
+              'Fetching current balance',
+            ),
+            _ScenarioStep(
+              'read',
+              'Load transaction history',
+              'transaction',
+              50,
+              120,
+              'Loading recent transactions',
+            ),
+            _ScenarioStep(
+              'write',
+              'Cache security tokens',
+              'token',
+              10,
+              30,
+              'Storing authentication data',
+            ),
+            _ScenarioStep(
+              'read',
+              'Load account statements',
+              'statement',
+              20,
+              90,
+              'Retrieving monthly statements',
+            ),
+            _ScenarioStep(
+              'update',
+              'Update last login',
+              'login',
+              5,
+              25,
+              'Recording login activity',
+            ),
           ],
         ),
       ],
@@ -1306,18 +1533,54 @@ class _CustomScenariosScreenState extends State<CustomScenariosScreen>
           icon: Icons.business_center,
           color: Colors.purple,
           steps: [
-            _ScenarioStep('read', 'Load tenant configuration', 'tenant_config',
-                25, 80, 'Loading tenant-specific settings'),
-            _ScenarioStep('read', 'Load user permissions', 'permissions', 40,
-                60, 'Fetching role-based access controls'),
-            _ScenarioStep('read', 'Load analytics data', 'analytics', 60, 120,
-                'Generating dashboard metrics'),
-            _ScenarioStep('write', 'Cache computed reports', 'reports', 35, 150,
-                'Storing generated reports'),
-            _ScenarioStep('update', 'Sync cross-region data', 'sync', 20, 200,
-                'Syncing data across regions'),
-            _ScenarioStep('read', 'Load API rate limits', 'ratelimit', 30, 40,
-                'Checking usage quotas'),
+            _ScenarioStep(
+              'read',
+              'Load tenant configuration',
+              'tenant_config',
+              25,
+              80,
+              'Loading tenant-specific settings',
+            ),
+            _ScenarioStep(
+              'read',
+              'Load user permissions',
+              'permissions',
+              40,
+              60,
+              'Fetching role-based access controls',
+            ),
+            _ScenarioStep(
+              'read',
+              'Load analytics data',
+              'analytics',
+              60,
+              120,
+              'Generating dashboard metrics',
+            ),
+            _ScenarioStep(
+              'write',
+              'Cache computed reports',
+              'reports',
+              35,
+              150,
+              'Storing generated reports',
+            ),
+            _ScenarioStep(
+              'update',
+              'Sync cross-region data',
+              'sync',
+              20,
+              200,
+              'Syncing data across regions',
+            ),
+            _ScenarioStep(
+              'read',
+              'Load API rate limits',
+              'ratelimit',
+              30,
+              40,
+              'Checking usage quotas',
+            ),
           ],
         ),
         _CustomScenario(
@@ -1330,18 +1593,54 @@ class _CustomScenariosScreenState extends State<CustomScenariosScreen>
           icon: Icons.sensors,
           color: Colors.red,
           steps: [
-            _ScenarioStep('write', 'Ingest sensor data', 'sensor_data', 100, 20,
-                'Processing incoming sensor readings'),
-            _ScenarioStep('read', 'Load device status', 'device_status', 75, 50,
-                'Checking device health'),
-            _ScenarioStep('write', 'Cache alert rules', 'alert_rules', 25, 70,
-                'Storing monitoring rules'),
-            _ScenarioStep('read', 'Load historical trends', 'trends', 80, 100,
-                'Analyzing historical data'),
-            _ScenarioStep('write', 'Cache predictions', 'predictions', 40, 180,
-                'Storing ML predictions'),
-            _ScenarioStep('update', 'Update device configs', 'device_config',
-                50, 90, 'Updating device settings'),
+            _ScenarioStep(
+              'write',
+              'Ingest sensor data',
+              'sensor_data',
+              100,
+              20,
+              'Processing incoming sensor readings',
+            ),
+            _ScenarioStep(
+              'read',
+              'Load device status',
+              'device_status',
+              75,
+              50,
+              'Checking device health',
+            ),
+            _ScenarioStep(
+              'write',
+              'Cache alert rules',
+              'alert_rules',
+              25,
+              70,
+              'Storing monitoring rules',
+            ),
+            _ScenarioStep(
+              'read',
+              'Load historical trends',
+              'trends',
+              80,
+              100,
+              'Analyzing historical data',
+            ),
+            _ScenarioStep(
+              'write',
+              'Cache predictions',
+              'predictions',
+              40,
+              180,
+              'Storing ML predictions',
+            ),
+            _ScenarioStep(
+              'update',
+              'Update device configs',
+              'device_config',
+              50,
+              90,
+              'Updating device settings',
+            ),
           ],
         ),
         _CustomScenario(
@@ -1354,18 +1653,54 @@ class _CustomScenariosScreenState extends State<CustomScenariosScreen>
           icon: Icons.public,
           color: Colors.indigo,
           steps: [
-            _ScenarioStep('read', 'Load from edge cache', 'edge_content', 150,
-                30, 'Serving content from edge locations'),
-            _ScenarioStep('write', 'Cache at origin', 'origin_content', 80, 100,
-                'Storing content at origin servers'),
-            _ScenarioStep('update', 'Invalidate cache entries', 'invalidation',
-                45, 60, 'Purging outdated content'),
-            _ScenarioStep('read', 'Load geo-routing rules', 'geo_rules', 60, 80,
-                'Applying geographic routing'),
-            _ScenarioStep('write', 'Cache bandwidth metrics', 'bandwidth', 70,
-                40, 'Tracking bandwidth usage'),
-            _ScenarioStep('read', 'Load performance stats', 'perf_stats', 90,
-                70, 'Monitoring CDN performance'),
+            _ScenarioStep(
+              'read',
+              'Load from edge cache',
+              'edge_content',
+              150,
+              30,
+              'Serving content from edge locations',
+            ),
+            _ScenarioStep(
+              'write',
+              'Cache at origin',
+              'origin_content',
+              80,
+              100,
+              'Storing content at origin servers',
+            ),
+            _ScenarioStep(
+              'update',
+              'Invalidate cache entries',
+              'invalidation',
+              45,
+              60,
+              'Purging outdated content',
+            ),
+            _ScenarioStep(
+              'read',
+              'Load geo-routing rules',
+              'geo_rules',
+              60,
+              80,
+              'Applying geographic routing',
+            ),
+            _ScenarioStep(
+              'write',
+              'Cache bandwidth metrics',
+              'bandwidth',
+              70,
+              40,
+              'Tracking bandwidth usage',
+            ),
+            _ScenarioStep(
+              'read',
+              'Load performance stats',
+              'perf_stats',
+              90,
+              70,
+              'Monitoring CDN performance',
+            ),
           ],
         ),
       ],
@@ -1394,8 +1729,13 @@ class _CustomScenariosScreenState extends State<CustomScenariosScreen>
     return Colors.red;
   }
 
-  String _generateSummary(_CustomScenario scenario, int totalOps, int hits,
-      int errors, double successRate) {
+  String _generateSummary(
+    _CustomScenario scenario,
+    int totalOps,
+    int hits,
+    int errors,
+    double successRate,
+  ) {
     if (successRate >= 0.9) {
       return 'Excellent performance! The ${scenario.category.toLowerCase()} scenario executed flawlessly with ${(successRate * 100).toStringAsFixed(1)}% success rate.';
     } else if (successRate >= 0.7) {
@@ -1408,37 +1748,48 @@ class _CustomScenariosScreenState extends State<CustomScenariosScreen>
   }
 
   List<String> _generateRecommendations(
-      _CustomScenario scenario, double successRate, int hits, int totalOps) {
+    _CustomScenario scenario,
+    double successRate,
+    int hits,
+    int totalOps,
+  ) {
     final recommendations = <String>[];
 
     if (successRate < 0.8) {
-      recommendations
-          .add('Consider implementing retry mechanisms for failed operations');
-      recommendations
-          .add('Review cache configuration and increase capacity if needed');
+      recommendations.add(
+        'Consider implementing retry mechanisms for failed operations',
+      );
+      recommendations.add(
+        'Review cache configuration and increase capacity if needed',
+      );
     }
 
     final hitRate = totalOps > 0 ? hits / totalOps : 0.0;
     if (hitRate < 0.6) {
-      recommendations
-          .add('Optimize cache keys and TTL values for better hit rates');
-      recommendations
-          .add('Consider pre-warming cache with frequently accessed data');
+      recommendations.add(
+        'Optimize cache keys and TTL values for better hit rates',
+      );
+      recommendations.add(
+        'Consider pre-warming cache with frequently accessed data',
+      );
     }
 
     switch (scenario.complexity) {
       case 'Complex':
-        recommendations
-            .add('Implement distributed caching for better scalability');
+        recommendations.add(
+          'Implement distributed caching for better scalability',
+        );
         recommendations.add('Monitor cache performance metrics in production');
         break;
       case 'Medium':
-        recommendations
-            .add('Consider implementing cache compression for large datasets');
+        recommendations.add(
+          'Consider implementing cache compression for large datasets',
+        );
         break;
       case 'Simple':
         recommendations.add(
-            'Great foundation! Consider exploring more advanced caching patterns');
+          'Great foundation! Consider exploring more advanced caching patterns',
+        );
         break;
     }
 
@@ -1448,51 +1799,60 @@ class _CustomScenariosScreenState extends State<CustomScenariosScreen>
   List<_BestPractice> _generateBestPractices() {
     final practices = <_BestPractice>[];
     final totalScenarios = _scenarioResults.length;
-    final averageSuccess = _scenarioResults.values
+    final averageSuccess =
+        _scenarioResults.values
             .map((r) => r.successRate)
             .reduce((a, b) => a + b) /
         totalScenarios;
 
     if (averageSuccess >= 0.8) {
-      practices.add(_BestPractice(
-        title: 'Cache Key Strategy',
-        description:
-            'Your cache key patterns are working well. Consistent naming and proper namespacing improve cache hit rates.',
-        example: 'user:123:profile, product:456:details',
-        icon: Icons.vpn_key,
-        color: Colors.green,
-      ));
+      practices.add(
+        _BestPractice(
+          title: 'Cache Key Strategy',
+          description:
+              'Your cache key patterns are working well. Consistent naming and proper namespacing improve cache hit rates.',
+          example: 'user:123:profile, product:456:details',
+          icon: Icons.vpn_key,
+          color: Colors.green,
+        ),
+      );
     }
 
-    practices.add(_BestPractice(
-      title: 'TTL Configuration',
-      description:
-          'Set appropriate Time-To-Live values based on data volatility. Frequently changing data should have shorter TTL.',
-      example: 'Static content: 24h, User data: 1h, Real-time data: 5min',
-      icon: Icons.schedule,
-      color: Colors.blue,
-    ));
+    practices.add(
+      _BestPractice(
+        title: 'TTL Configuration',
+        description:
+            'Set appropriate Time-To-Live values based on data volatility. Frequently changing data should have shorter TTL.',
+        example: 'Static content: 24h, User data: 1h, Real-time data: 5min',
+        icon: Icons.schedule,
+        color: Colors.blue,
+      ),
+    );
 
     if (_selectedUserLevel != 'Beginner') {
-      practices.add(_BestPractice(
-        title: 'Cache Invalidation',
-        description:
-            'Implement proper cache invalidation strategies to ensure data consistency across your application.',
-        example: 'await cache.remove("user:*") // Clear all user data',
-        icon: Icons.refresh,
-        color: Colors.orange,
-      ));
+      practices.add(
+        _BestPractice(
+          title: 'Cache Invalidation',
+          description:
+              'Implement proper cache invalidation strategies to ensure data consistency across your application.',
+          example: 'await cache.remove("user:*") // Clear all user data',
+          icon: Icons.refresh,
+          color: Colors.orange,
+        ),
+      );
     }
 
     if (_selectedUserLevel == 'Expert') {
-      practices.add(_BestPractice(
-        title: 'Monitoring & Metrics',
-        description:
-            'Track cache hit rates, memory usage, and performance metrics to optimize cache configuration.',
-        example: 'Hit rate: 85%, Memory: 64MB, Avg response: 12ms',
-        icon: Icons.analytics,
-        color: Colors.purple,
-      ));
+      practices.add(
+        _BestPractice(
+          title: 'Monitoring & Metrics',
+          description:
+              'Track cache hit rates, memory usage, and performance metrics to optimize cache configuration.',
+          example: 'Hit rate: 85%, Memory: 64MB, Avg response: 12ms',
+          icon: Icons.analytics,
+          color: Colors.purple,
+        ),
+      );
     }
 
     return practices;
@@ -1530,8 +1890,14 @@ class _ScenarioStep {
   final int delay; // milliseconds
   final String displayText;
 
-  _ScenarioStep(this.type, this.displayText, this.key, this.iterations,
-      this.delay, this.description);
+  _ScenarioStep(
+    this.type,
+    this.displayText,
+    this.key,
+    this.iterations,
+    this.delay,
+    this.description,
+  );
 }
 
 class _ScenarioExecution {

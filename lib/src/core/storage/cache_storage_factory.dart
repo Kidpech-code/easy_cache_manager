@@ -4,13 +4,7 @@ import 'hive_cache_storage.dart';
 
 /// Factory for creating platform-specific cache storage implementations
 ///
-/// **v0.1.0 PERFORMANCE REVOLUTION**: Now pure Hive-powered for maximum speed!
-///
-/// Performance Results:
-/// - 🚀 10-50x faster than traditional SQL databases
-/// - 💾 50% less memory usage than file-based storage
-/// - 🌐 Consistent performance across all platforms
-/// - ⚡ Zero-copy operations for binary data
+/// All platforms use Hive CE storage.
 class CacheStorageFactory {
   /// Creates high-performance Hive storage (THE ONLY CHOICE!)
   ///

@@ -1,3 +1,25 @@
+# Migrating to 0.3.0
+
+- **Cache location:** HTTP cache boxes move from the documents directory to
+  the app cache directory. Old boxes in the documents directory are deleted
+  on first start, so each app starts with an empty HTTP cache once.
+- **Hive initialization:** the package no longer calls `Hive.init` or
+  `Hive.initFlutter`. Apps that open their own Hive boxes must initialize Hive
+  themselves (they previously could rely on this package's side effect).
+- **Limits:** `CacheConfig.maxCacheSize` and `maxCacheEntries` are now
+  enforced (the default `maxCacheEntries` is 1000). Raise them if you relied
+  on unlimited growth.
+- **Connectivity:** `CacheManager` no longer probes `google.com` before a
+  cache miss. Pass `networkInfo: NetworkInfo()` to keep a pre-check on native
+  platforms; on web, `NetworkInfo()` always reports online.
+- **Encryption:** `CacheEncryptionUtils`, `EncryptionType`, and
+  `AdvancedCacheConfig.enableEncryption`/`encryptionKey` are deprecated.
+  `EncryptionType.aes256` now throws `UnsupportedError` instead of returning
+  plaintext. Cached data has never been encrypted. To encrypt your own Hive
+  boxes, use `HiveAesCipher` from `package:hive_ce`.
+- **Hive typeIds 0 and 1** are reserved; a clash now throws `StateError`
+  instead of silently misreading data.
+
 # Migrating to 0.2.1
 
 ## HTTP cache keys and privacy

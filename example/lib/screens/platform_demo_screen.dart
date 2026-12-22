@@ -160,15 +160,15 @@ class _PlatformDemoScreenState extends State<PlatformDemoScreen> {
                   Text(
                     'Current Platform: $currentPlatform',
                     style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                          fontWeight: FontWeight.bold,
-                        ),
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                   const SizedBox(height: 4),
                   Text(
                     _getPlatformDescription(currentPlatform),
-                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                          color: Colors.grey[600],
-                        ),
+                    style: Theme.of(
+                      context,
+                    ).textTheme.bodyMedium?.copyWith(color: Colors.grey[600]),
                   ),
                 ],
               ),
@@ -191,9 +191,9 @@ class _PlatformDemoScreenState extends State<PlatformDemoScreen> {
           children: [
             Text(
               'Explore Platform Features',
-              style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.bold,
-                  ),
+              style: Theme.of(
+                context,
+              ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 12),
             Wrap(
@@ -245,10 +245,12 @@ class _PlatformDemoScreenState extends State<PlatformDemoScreen> {
   }
 
   Widget _buildPlatformFeatures() {
-    final platformKey =
-        _selectedPlatform == 'Current' ? null : _selectedPlatform;
-    final platformInfo =
-        platformKey != null ? _platformInfo[platformKey] : null;
+    final platformKey = _selectedPlatform == 'Current'
+        ? null
+        : _selectedPlatform;
+    final platformInfo = platformKey != null
+        ? _platformInfo[platformKey]
+        : null;
 
     return Card(
       margin: const EdgeInsets.all(16),
@@ -265,18 +267,18 @@ class _PlatformDemoScreenState extends State<PlatformDemoScreen> {
                   Text(
                     platformInfo.name,
                     style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                          fontWeight: FontWeight.bold,
-                          color: platformInfo.color,
-                        ),
+                      fontWeight: FontWeight.bold,
+                      color: platformInfo.color,
+                    ),
                   ),
                 ],
               ),
               const SizedBox(height: 12),
               Text(
                 platformInfo.useCase,
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      fontStyle: FontStyle.italic,
-                    ),
+                style: Theme.of(
+                  context,
+                ).textTheme.bodyMedium?.copyWith(fontStyle: FontStyle.italic),
               ),
               const SizedBox(height: 16),
 
@@ -308,7 +310,8 @@ class _PlatformDemoScreenState extends State<PlatformDemoScreen> {
                   color: platformInfo.color.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(8),
                   border: Border.all(
-                      color: platformInfo.color.withValues(alpha: 0.3)),
+                    color: platformInfo.color.withValues(alpha: 0.3),
+                  ),
                 ),
                 child: Row(
                   children: [
@@ -365,9 +368,9 @@ class _PlatformDemoScreenState extends State<PlatformDemoScreen> {
               // Current Platform Demo
               Text(
                 'Current Platform Demo',
-                style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.bold,
-                    ),
+                style: Theme.of(
+                  context,
+                ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
               ),
               const SizedBox(height: 12),
               Text(
@@ -379,8 +382,9 @@ class _PlatformDemoScreenState extends State<PlatformDemoScreen> {
                 children: [
                   Expanded(
                     child: ElevatedButton.icon(
-                      onPressed:
-                          _isLoading ? null : () => _runCurrentPlatformDemo(),
+                      onPressed: _isLoading
+                          ? null
+                          : () => _runCurrentPlatformDemo(),
                       icon: const Icon(Icons.play_arrow),
                       label: const Text('Run Current Platform Demo'),
                     ),
@@ -405,7 +409,11 @@ class _PlatformDemoScreenState extends State<PlatformDemoScreen> {
   }
 
   Widget _buildFeatureSection(
-      String title, List<String> features, IconData icon, Color color) {
+    String title,
+    List<String> features,
+    IconData icon,
+    Color color,
+  ) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -416,37 +424,39 @@ class _PlatformDemoScreenState extends State<PlatformDemoScreen> {
             Text(
               title,
               style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                    fontWeight: FontWeight.bold,
-                    color: color,
-                  ),
+                fontWeight: FontWeight.bold,
+                color: color,
+              ),
             ),
           ],
         ),
         const SizedBox(height: 8),
-        ...features.map((feature) => Padding(
-              padding: const EdgeInsets.only(left: 24, bottom: 4),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Container(
-                    margin: const EdgeInsets.only(top: 8),
-                    width: 4,
-                    height: 4,
-                    decoration: BoxDecoration(
-                      color: color,
-                      shape: BoxShape.circle,
-                    ),
+        ...features.map(
+          (feature) => Padding(
+            padding: const EdgeInsets.only(left: 24, bottom: 4),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Container(
+                  margin: const EdgeInsets.only(top: 8),
+                  width: 4,
+                  height: 4,
+                  decoration: BoxDecoration(
+                    color: color,
+                    shape: BoxShape.circle,
                   ),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: Text(
-                      feature,
-                      style: Theme.of(context).textTheme.bodySmall,
-                    ),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    feature,
+                    style: Theme.of(context).textTheme.bodySmall,
                   ),
-                ],
-              ),
-            )),
+                ),
+              ],
+            ),
+          ),
+        ),
       ],
     );
   }
@@ -474,27 +484,17 @@ class _PlatformDemoScreenState extends State<PlatformDemoScreen> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(
-              Icons.devices,
-              size: 64,
-              color: Colors.grey[400],
-            ),
+            Icon(Icons.devices, size: 64, color: Colors.grey[400]),
             const SizedBox(height: 16),
             Text(
               'Select a platform and run a demo to see results',
-              style: TextStyle(
-                color: Colors.grey[600],
-                fontSize: 16,
-              ),
+              style: TextStyle(color: Colors.grey[600], fontSize: 16),
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 8),
             Text(
               'Platform: $_selectedPlatform',
-              style: TextStyle(
-                color: Colors.grey[500],
-                fontSize: 12,
-              ),
+              style: TextStyle(color: Colors.grey[500], fontSize: 12),
             ),
           ],
         ),
@@ -516,8 +516,9 @@ class _PlatformDemoScreenState extends State<PlatformDemoScreen> {
       margin: const EdgeInsets.only(bottom: 12),
       child: ExpansionTile(
         leading: CircleAvatar(
-          backgroundColor:
-              result.isSuccess ? CustomColors.success : CustomColors.danger,
+          backgroundColor: result.isSuccess
+              ? CustomColors.success
+              : CustomColors.danger,
           foregroundColor: Colors.white,
           child: Icon(result.isSuccess ? Icons.check : Icons.error),
         ),
@@ -561,8 +562,8 @@ class _PlatformDemoScreenState extends State<PlatformDemoScreen> {
                   Text(
                     'Description:',
                     style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                          fontWeight: FontWeight.bold,
-                        ),
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                   const SizedBox(height: 4),
                   Text(result.description!),
@@ -571,8 +572,8 @@ class _PlatformDemoScreenState extends State<PlatformDemoScreen> {
                 Text(
                   'Platform Details:',
                   style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                        fontWeight: FontWeight.bold,
-                      ),
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
                 const SizedBox(height: 4),
                 Container(
@@ -624,41 +625,46 @@ class _PlatformDemoScreenState extends State<PlatformDemoScreen> {
       };
 
       setState(() {
-        _results.add(_PlatformResult(
-          title: 'Current Platform Demo Complete',
-          platform: currentPlatform,
-          description:
-              'Successfully demonstrated Easy Cache Manager on $currentPlatform',
-          details: 'Platform: $currentPlatform\n'
-              'Cache Engine: Hive NoSQL\n'
-              'Total Entries: ${stats.totalEntries}\n'
-              'Storage Size: ${_formatBytes(stats.totalSizeInBytes)}\n'
-              'Hit Rate: ${(stats.hitRate * 100).toStringAsFixed(2)}%\n'
-              'Miss Rate: ${(stats.missRate * 100).toStringAsFixed(2)}%\n'
-              'Eviction Count: ${stats.evictionCount}\n'
-              'Average Load Time: ${stats.averageLoadTime.inMicroseconds / 1000}ms\n'
-              '\nPlatform Optimizations:\n'
-              '${_getPlatformOptimizations(currentPlatform).map((opt) => '- $opt').join('\n')}\n'
-              '\nPerformance Benefits:\n'
-              '- ${_getPlatformPerformance(currentPlatform)}\n'
-              '- Native integration with platform APIs\n'
-              '- Optimized storage engine selection\n'
-              '- Memory management tuned for platform\n'
-              '\nOperation Time: ${stopwatch.elapsedMilliseconds}ms',
-          isSuccess: true,
-          duration: stopwatch.elapsed,
-          metrics: metrics,
-        ));
+        _results.add(
+          _PlatformResult(
+            title: 'Current Platform Demo Complete',
+            platform: currentPlatform,
+            description:
+                'Successfully demonstrated Easy Cache Manager on $currentPlatform',
+            details:
+                'Platform: $currentPlatform\n'
+                'Cache Engine: Hive NoSQL\n'
+                'Total Entries: ${stats.totalEntries}\n'
+                'Storage Size: ${_formatBytes(stats.totalSizeInBytes)}\n'
+                'Hit Rate: ${(stats.hitRate * 100).toStringAsFixed(2)}%\n'
+                'Miss Rate: ${(stats.missRate * 100).toStringAsFixed(2)}%\n'
+                'Eviction Count: ${stats.evictionCount}\n'
+                'Average Load Time: ${stats.averageLoadTime.inMicroseconds / 1000}ms\n'
+                '\nPlatform Optimizations:\n'
+                '${_getPlatformOptimizations(currentPlatform).map((opt) => '- $opt').join('\n')}\n'
+                '\nPerformance Benefits:\n'
+                '- ${_getPlatformPerformance(currentPlatform)}\n'
+                '- Native integration with platform APIs\n'
+                '- Optimized storage engine selection\n'
+                '- Memory management tuned for platform\n'
+                '\nOperation Time: ${stopwatch.elapsedMilliseconds}ms',
+            isSuccess: true,
+            duration: stopwatch.elapsed,
+            metrics: metrics,
+          ),
+        );
         _isLoading = false;
       });
     } catch (e) {
       setState(() {
-        _results.add(_PlatformResult(
-          title: 'Platform Demo Error',
-          platform: _getCurrentPlatformName(),
-          details: 'Error: $e',
-          isSuccess: false,
-        ));
+        _results.add(
+          _PlatformResult(
+            title: 'Platform Demo Error',
+            platform: _getCurrentPlatformName(),
+            details: 'Error: $e',
+            isSuccess: false,
+          ),
+        );
         _isLoading = false;
       });
     }
@@ -682,39 +688,44 @@ class _PlatformDemoScreenState extends State<PlatformDemoScreen> {
       };
 
       setState(() {
-        _results.add(_PlatformResult(
-          title: '${platformInfo.name} Demo',
-          platform: platformInfo.name,
-          description:
-              'Demonstrated ${platformInfo.name} specific features and optimizations',
-          details: 'Platform: ${platformInfo.name}\n'
-              'Use Case: ${platformInfo.useCase}\n'
-              'Performance: ${platformInfo.performance}\n'
-              '\nKey Features (${platformInfo.features.length}):\n'
-              '${platformInfo.features.map((f) => '- $f').join('\n')}\n'
-              '\nPerformance Optimizations (${platformInfo.optimizations.length}):\n'
-              '${platformInfo.optimizations.map((o) => '- $o').join('\n')}\n'
-              '\nBest Practices:\n'
-              '- Use platform-specific storage engines\n'
-              '- Leverage native optimization features\n'
-              '- Implement proper error handling\n'
-              '- Consider platform limitations\n'
-              '- Optimize for target platform constraints\n'
-              '\nDemo Time: ${stopwatch.elapsedMilliseconds}ms',
-          isSuccess: true,
-          duration: stopwatch.elapsed,
-          metrics: metrics,
-        ));
+        _results.add(
+          _PlatformResult(
+            title: '${platformInfo.name} Demo',
+            platform: platformInfo.name,
+            description:
+                'Demonstrated ${platformInfo.name} specific features and optimizations',
+            details:
+                'Platform: ${platformInfo.name}\n'
+                'Use Case: ${platformInfo.useCase}\n'
+                'Performance: ${platformInfo.performance}\n'
+                '\nKey Features (${platformInfo.features.length}):\n'
+                '${platformInfo.features.map((f) => '- $f').join('\n')}\n'
+                '\nPerformance Optimizations (${platformInfo.optimizations.length}):\n'
+                '${platformInfo.optimizations.map((o) => '- $o').join('\n')}\n'
+                '\nBest Practices:\n'
+                '- Use platform-specific storage engines\n'
+                '- Leverage native optimization features\n'
+                '- Implement proper error handling\n'
+                '- Consider platform limitations\n'
+                '- Optimize for target platform constraints\n'
+                '\nDemo Time: ${stopwatch.elapsedMilliseconds}ms',
+            isSuccess: true,
+            duration: stopwatch.elapsed,
+            metrics: metrics,
+          ),
+        );
         _isLoading = false;
       });
     } catch (e) {
       setState(() {
-        _results.add(_PlatformResult(
-          title: '${platformInfo.name} Demo Error',
-          platform: platformInfo.name,
-          details: 'Error: $e',
-          isSuccess: false,
-        ));
+        _results.add(
+          _PlatformResult(
+            title: '${platformInfo.name} Demo Error',
+            platform: platformInfo.name,
+            details: 'Error: $e',
+            isSuccess: false,
+          ),
+        );
         _isLoading = false;
       });
     }
@@ -727,8 +738,9 @@ class _PlatformDemoScreenState extends State<PlatformDemoScreen> {
       final stopwatch = Stopwatch()..start();
 
       // Simulate performance testing
-      final testDuration =
-          Duration(milliseconds: 100 + (platformInfo.name.length * 10));
+      final testDuration = Duration(
+        milliseconds: 100 + (platformInfo.name.length * 10),
+      );
       await Future.delayed(testDuration);
 
       stopwatch.stop();
@@ -737,18 +749,18 @@ class _PlatformDemoScreenState extends State<PlatformDemoScreen> {
       final readSpeed = platformInfo.name == 'Mobile (iOS & Android)'
           ? 0.12
           : platformInfo.name.contains('Web')
-              ? 0.25
-              : 0.15;
+          ? 0.25
+          : 0.15;
       final writeSpeed = platformInfo.name == 'Mobile (iOS & Android)'
           ? 0.35
           : platformInfo.name.contains('Web')
-              ? 0.45
-              : 0.38;
+          ? 0.45
+          : 0.38;
       final throughput = platformInfo.name == 'Mobile (iOS & Android)'
           ? 25000
           : platformInfo.name.contains('Web')
-              ? 18000
-              : 22000;
+          ? 18000
+          : 22000;
 
       final metrics = {
         'Read': '${readSpeed}ms avg',
@@ -757,44 +769,49 @@ class _PlatformDemoScreenState extends State<PlatformDemoScreen> {
       };
 
       setState(() {
-        _results.add(_PlatformResult(
-          title: '${platformInfo.name} Performance Test',
-          platform: platformInfo.name,
-          description:
-              'Comprehensive performance analysis for ${platformInfo.name}',
-          details: 'PERFORMANCE TEST RESULTS\n'
-              'Platform: ${platformInfo.name}\n'
-              'Test Duration: ${testDuration.inMilliseconds}ms\n'
-              '\n🏃‍♂️ SPEED METRICS:\n'
-              'Average Read Time: ${readSpeed}ms\n'
-              'Average Write Time: ${writeSpeed}ms\n'
-              'Maximum Throughput: $throughput operations/second\n'
-              '\n📊 BENCHMARK COMPARISON:\n'
-              '- Sequential Operations: Excellent\n'
-              '- Random Access: Very Good\n'
-              '- Bulk Operations: Outstanding\n'
-              '- Memory Usage: Optimized\n'
-              '- Storage Efficiency: High\n'
-              '\n⚡ PLATFORM ADVANTAGES:\n'
-              '${_getPlatformAdvantages(platformInfo.name).map((adv) => '- $adv').join('\n')}\n'
-              '\n📈 PERFORMANCE SCORE: ${_calculatePerformanceScore(platformInfo.name)}/100\n'
-              '\n🎯 RECOMMENDATIONS:\n'
-              '${_getPerformanceRecommendations(platformInfo.name).map((rec) => '- $rec').join('\n')}\n'
-              '\nTest Time: ${stopwatch.elapsedMilliseconds}ms',
-          isSuccess: true,
-          duration: stopwatch.elapsed,
-          metrics: metrics,
-        ));
+        _results.add(
+          _PlatformResult(
+            title: '${platformInfo.name} Performance Test',
+            platform: platformInfo.name,
+            description:
+                'Comprehensive performance analysis for ${platformInfo.name}',
+            details:
+                'PERFORMANCE TEST RESULTS\n'
+                'Platform: ${platformInfo.name}\n'
+                'Test Duration: ${testDuration.inMilliseconds}ms\n'
+                '\n🏃‍♂️ SPEED METRICS:\n'
+                'Average Read Time: ${readSpeed}ms\n'
+                'Average Write Time: ${writeSpeed}ms\n'
+                'Maximum Throughput: $throughput operations/second\n'
+                '\n📊 BENCHMARK COMPARISON:\n'
+                '- Sequential Operations: Excellent\n'
+                '- Random Access: Very Good\n'
+                '- Bulk Operations: Outstanding\n'
+                '- Memory Usage: Optimized\n'
+                '- Storage Efficiency: High\n'
+                '\n⚡ PLATFORM ADVANTAGES:\n'
+                '${_getPlatformAdvantages(platformInfo.name).map((adv) => '- $adv').join('\n')}\n'
+                '\n📈 PERFORMANCE SCORE: ${_calculatePerformanceScore(platformInfo.name)}/100\n'
+                '\n🎯 RECOMMENDATIONS:\n'
+                '${_getPerformanceRecommendations(platformInfo.name).map((rec) => '- $rec').join('\n')}\n'
+                '\nTest Time: ${stopwatch.elapsedMilliseconds}ms',
+            isSuccess: true,
+            duration: stopwatch.elapsed,
+            metrics: metrics,
+          ),
+        );
         _isLoading = false;
       });
     } catch (e) {
       setState(() {
-        _results.add(_PlatformResult(
-          title: '${platformInfo.name} Performance Test Error',
-          platform: platformInfo.name,
-          details: 'Error: $e',
-          isSuccess: false,
-        ));
+        _results.add(
+          _PlatformResult(
+            title: '${platformInfo.name} Performance Test Error',
+            platform: platformInfo.name,
+            details: 'Error: $e',
+            isSuccess: false,
+          ),
+        );
         _isLoading = false;
       });
     }
@@ -815,12 +832,12 @@ class _PlatformDemoScreenState extends State<PlatformDemoScreen> {
         'Web': {
           'speed': '85%',
           'storage': 'Limited',
-          'features': 'Progressive'
+          'features': 'Progressive',
         },
         'Mobile': {
           'speed': '100%',
           'storage': 'Excellent',
-          'features': 'Native'
+          'features': 'Native',
         },
         'Desktop': {'speed': '98%', 'storage': 'Unlimited', 'features': 'Full'},
       };
@@ -834,54 +851,59 @@ class _PlatformDemoScreenState extends State<PlatformDemoScreen> {
       };
 
       setState(() {
-        _results.add(_PlatformResult(
-          title: 'Cross-Platform Comparison Analysis',
-          platform: 'All Platforms',
-          description:
-              'Comprehensive comparison of Easy Cache Manager across all supported platforms',
-          details: 'CROSS-PLATFORM ANALYSIS REPORT\n'
-              'Current Platform: $currentPlatform\n'
-              'Analysis Date: ${DateTime.now().toLocal().toString().split(' ')[0]}\n'
-              '\n📊 PLATFORM COMPARISON:\n'
-              '${comparisonData.entries.map((entry) => '${entry.key}:\n  Speed: ${entry.value['speed']}\n  Storage: ${entry.value['storage']}\n  Features: ${entry.value['features']}\n').join('\n')}\n'
-              '🏆 PLATFORM RANKINGS:\n'
-              '1. Mobile (iOS & Android) - Best Overall Performance\n'
-              '   • Native speed with Hive NoSQL\n'
-              '   • Excellent memory management\n'
-              '   • Platform-specific optimizations\n'
-              '\n2. Desktop (Windows, macOS, Linux) - Best Storage Capacity\n'
-              '   • Unlimited storage potential\n'
-              '   • Multi-threading support\n'
-              '   • System integration features\n'
-              '\n3. Web (Progressive Web Apps) - Best Accessibility\n'
-              '   • Cross-browser compatibility\n'
-              '   • Progressive enhancement\n'
-              '   • Offline-first capabilities\n'
-              '\n🎯 PLATFORM SELECTION GUIDE:\n'
-              'Choose Mobile for: Maximum performance, native features\n'
-              'Choose Desktop for: Large data sets, system integration\n'
-              'Choose Web for: Universal access, progressive enhancement\n'
-              '\n✅ UNIVERSAL BENEFITS:\n'
-              '- Single codebase across all platforms\n'
-              '- Consistent API and behavior\n'
-              '- Platform-specific optimizations\n'
-              '- Automatic engine selection\n'
-              '- Cross-platform data compatibility\n'
-              '\nComparison Time: ${stopwatch.elapsedMilliseconds}ms',
-          isSuccess: true,
-          duration: stopwatch.elapsed,
-          metrics: metrics,
-        ));
+        _results.add(
+          _PlatformResult(
+            title: 'Cross-Platform Comparison Analysis',
+            platform: 'All Platforms',
+            description:
+                'Comprehensive comparison of Easy Cache Manager across all supported platforms',
+            details:
+                'CROSS-PLATFORM ANALYSIS REPORT\n'
+                'Current Platform: $currentPlatform\n'
+                'Analysis Date: ${DateTime.now().toLocal().toString().split(' ')[0]}\n'
+                '\n📊 PLATFORM COMPARISON:\n'
+                '${comparisonData.entries.map((entry) => '${entry.key}:\n  Speed: ${entry.value['speed']}\n  Storage: ${entry.value['storage']}\n  Features: ${entry.value['features']}\n').join('\n')}\n'
+                '🏆 PLATFORM RANKINGS:\n'
+                '1. Mobile (iOS & Android) - Best Overall Performance\n'
+                '   • Native speed with Hive NoSQL\n'
+                '   • Excellent memory management\n'
+                '   • Platform-specific optimizations\n'
+                '\n2. Desktop (Windows, macOS, Linux) - Best Storage Capacity\n'
+                '   • Unlimited storage potential\n'
+                '   • Multi-threading support\n'
+                '   • System integration features\n'
+                '\n3. Web (Progressive Web Apps) - Best Accessibility\n'
+                '   • Cross-browser compatibility\n'
+                '   • Progressive enhancement\n'
+                '   • Offline-first capabilities\n'
+                '\n🎯 PLATFORM SELECTION GUIDE:\n'
+                'Choose Mobile for: Maximum performance, native features\n'
+                'Choose Desktop for: Large data sets, system integration\n'
+                'Choose Web for: Universal access, progressive enhancement\n'
+                '\n✅ UNIVERSAL BENEFITS:\n'
+                '- Single codebase across all platforms\n'
+                '- Consistent API and behavior\n'
+                '- Platform-specific optimizations\n'
+                '- Automatic engine selection\n'
+                '- Cross-platform data compatibility\n'
+                '\nComparison Time: ${stopwatch.elapsedMilliseconds}ms',
+            isSuccess: true,
+            duration: stopwatch.elapsed,
+            metrics: metrics,
+          ),
+        );
         _isLoading = false;
       });
     } catch (e) {
       setState(() {
-        _results.add(_PlatformResult(
-          title: 'Cross-Platform Comparison Error',
-          platform: 'All Platforms',
-          details: 'Error: $e',
-          isSuccess: false,
-        ));
+        _results.add(
+          _PlatformResult(
+            title: 'Cross-Platform Comparison Error',
+            platform: 'All Platforms',
+            details: 'Error: $e',
+            isSuccess: false,
+          ),
+        );
         _isLoading = false;
       });
     }

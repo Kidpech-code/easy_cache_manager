@@ -2,7 +2,7 @@
 ///
 /// This provides detailed, specific exceptions for different cache failure scenarios
 /// allowing applications to handle different error cases appropriately.
-library cache_exceptions;
+library;
 
 /// Base exception for all cache-related errors
 abstract class CacheException implements Exception {

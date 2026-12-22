@@ -120,8 +120,10 @@ class EasyCacheManagerExampleApp extends StatelessWidget {
           children: [
             const Icon(Icons.error_outline, size: 48, color: Colors.red),
             const SizedBox(height: 16),
-            const Text('Oops! Something went wrong',
-                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+            const Text(
+              'Oops! Something went wrong',
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            ),
             const SizedBox(height: 8),
             Text(
               details.exception.toString(),
@@ -130,8 +132,9 @@ class EasyCacheManagerExampleApp extends StatelessWidget {
             ),
             const SizedBox(height: 16),
             ElevatedButton(
-                onPressed: () => _restartApp(),
-                child: const Text('Restart App')),
+              onPressed: () => _restartApp(),
+              child: const Text('Restart App'),
+            ),
           ],
         ),
       ),
@@ -152,52 +155,63 @@ final GoRouter _router = GoRouter(
 
     // Basic examples - Getting started scenarios
     GoRoute(
-        path: '/basic-examples',
-        builder: (context, state) => const BasicExamplesScreen()),
+      path: '/basic-examples',
+      builder: (context, state) => const BasicExamplesScreen(),
+    ),
 
     // Advanced features - Enterprise-level capabilities
     GoRoute(
-        path: '/advanced-examples',
-        builder: (context, state) => const AdvancedExamplesScreen()),
+      path: '/advanced-examples',
+      builder: (context, state) => const AdvancedExamplesScreen(),
+    ),
 
     // Performance demonstrations and benchmarks
     GoRoute(
-        path: '/performance-demo',
-        builder: (context, state) => const PerformanceDemoScreen()),
+      path: '/performance-demo',
+      builder: (context, state) => const PerformanceDemoScreen(),
+    ),
 
     // Platform-specific features and capabilities
     GoRoute(
-        path: '/platform-demo',
-        builder: (context, state) => const PlatformDemoScreen()),
+      path: '/platform-demo',
+      builder: (context, state) => const PlatformDemoScreen(),
+    ),
 
     // Custom enterprise scenarios
     GoRoute(
-        path: '/custom-scenarios',
-        builder: (context, state) => const CustomScenariosScreen()),
+      path: '/custom-scenarios',
+      builder: (context, state) => const CustomScenariosScreen(),
+    ),
 
     // Real-time monitoring and debugging
     GoRoute(
-        path: '/monitoring',
-        builder: (context, state) => const MonitoringScreen()),
+      path: '/monitoring',
+      builder: (context, state) => const MonitoringScreen(),
+    ),
   ],
 
   // Error handling for navigation
   errorBuilder: (context, state) => Scaffold(
     appBar: AppBar(
-        title: const Text('Page Not Found'),
-        backgroundColor: Colors.red,
-        foregroundColor: Colors.white),
+      title: const Text('Page Not Found'),
+      backgroundColor: Colors.red,
+      foregroundColor: Colors.white,
+    ),
     body: Center(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           const Icon(Icons.error_outline, size: 64, color: Colors.red),
           const SizedBox(height: 16),
-          Text('Page not found: ${state.uri}',
-              style: const TextStyle(fontSize: 18)),
+          Text(
+            'Page not found: ${state.uri}',
+            style: const TextStyle(fontSize: 18),
+          ),
           const SizedBox(height: 16),
           ElevatedButton(
-              onPressed: () => context.go('/'), child: const Text('Go Home')),
+            onPressed: () => context.go('/'),
+            child: const Text('Go Home'),
+          ),
         ],
       ),
     ),
@@ -243,7 +257,7 @@ enum ExampleError {
   networkError,
   cacheError,
   configurationError,
-  platformError
+  platformError,
 }
 
 class ExampleException implements Exception {

@@ -3,7 +3,7 @@
 /// This provides a direct key-value storage interface that's separate from
 /// the URL-based caching system, perfect for beginners who want to store
 /// arbitrary data with simple keys.
-library simple_cache_storage;
+library;
 
 import 'dart:convert';
 import 'package:hive_ce_flutter/hive_flutter.dart';

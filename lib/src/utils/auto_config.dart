@@ -6,7 +6,7 @@
 /// - Cross-platform (Web/Mobile/Desktop)
 /// - See README for benchmark methodology and limitations
 
-library easy_cache_auto_config;
+library;
 
 import '../core/analytics/real_time_workload_detector.dart';
 import '../core/analytics/cache_analytics.dart';

@@ -43,8 +43,11 @@ class HomeScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildBody(BuildContext context, CacheProvider cacheProvider,
-      ThemeProvider themeProvider) {
+  Widget _buildBody(
+    BuildContext context,
+    CacheProvider cacheProvider,
+    ThemeProvider themeProvider,
+  ) {
     if (!cacheProvider.isInitialized) {
       return _buildInitializingState(context);
     }
@@ -93,8 +96,10 @@ class HomeScreen extends StatelessWidget {
           SizedBox(height: 16),
           Text('Initializing Cache Manager...'),
           SizedBox(height: 8),
-          Text('Setting up storage adapters and configurations',
-              style: TextStyle(color: Colors.grey)),
+          Text(
+            'Setting up storage adapters and configurations',
+            style: TextStyle(color: Colors.grey),
+          ),
         ],
       ),
     );
@@ -112,28 +117,34 @@ class HomeScreen extends StatelessWidget {
                 Container(
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
-                      color:
-                          Theme.of(context).primaryColor.withValues(alpha: 0.1),
-                      borderRadius: BorderRadius.circular(12)),
-                  child: Icon(Icons.storage,
-                      size: 32, color: Theme.of(context).primaryColor),
+                    color: Theme.of(
+                      context,
+                    ).primaryColor.withValues(alpha: 0.1),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Icon(
+                    Icons.storage,
+                    size: 32,
+                    color: Theme.of(context).primaryColor,
+                  ),
                 ),
                 const SizedBox(width: 16),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('Easy Cache Manager',
-                          style: Theme.of(context)
-                              .textTheme
-                              .headlineSmall
-                              ?.copyWith(fontWeight: FontWeight.bold)),
+                      Text(
+                        'Easy Cache Manager',
+                        style: Theme.of(context).textTheme.headlineSmall
+                            ?.copyWith(fontWeight: FontWeight.bold),
+                      ),
                       const SizedBox(height: 4),
-                      Text('Comprehensive Example Application',
-                          style: Theme.of(context)
-                              .textTheme
-                              .bodyMedium
-                              ?.copyWith(color: Colors.grey[600])),
+                      Text(
+                        'Comprehensive Example Application',
+                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                          color: Colors.grey[600],
+                        ),
+                      ),
                     ],
                   ),
                 ),
@@ -151,18 +162,21 @@ class HomeScreen extends StatelessWidget {
   }
 
   Widget _buildConfigurationSelector(
-      BuildContext context, CacheProvider cacheProvider) {
+    BuildContext context,
+    CacheProvider cacheProvider,
+  ) {
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Cache Configuration',
-                style: Theme.of(context)
-                    .textTheme
-                    .titleMedium
-                    ?.copyWith(fontWeight: FontWeight.bold)),
+            Text(
+              'Cache Configuration',
+              style: Theme.of(
+                context,
+              ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+            ),
             const SizedBox(height: 12),
             ...CacheConfigurationType.values.map((type) {
               final isSelected = cacheProvider.currentConfiguration == type;
@@ -175,16 +189,19 @@ class HomeScreen extends StatelessWidget {
                     padding: const EdgeInsets.all(12),
                     decoration: BoxDecoration(
                       color: isSelected
-                          ? Theme.of(context)
-                              .primaryColor
-                              .withValues(alpha: 0.1)
+                          ? Theme.of(
+                              context,
+                            ).primaryColor.withValues(alpha: 0.1)
                           : null,
                       borderRadius: BorderRadius.circular(8),
                       border: isSelected
                           ? Border.all(
-                              color: Theme.of(context).primaryColor, width: 2)
+                              color: Theme.of(context).primaryColor,
+                              width: 2,
+                            )
                           : Border.all(
-                              color: Colors.grey.withValues(alpha: 0.3)),
+                              color: Colors.grey.withValues(alpha: 0.3),
+                            ),
                     ),
                     child: Row(
                       children: [
@@ -215,17 +232,19 @@ class HomeScreen extends StatelessWidget {
                                 ),
                               ),
                               const SizedBox(height: 2),
-                              Text(type.description,
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .bodySmall
-                                      ?.copyWith(color: Colors.grey[600])),
+                              Text(
+                                type.description,
+                                style: Theme.of(context).textTheme.bodySmall
+                                    ?.copyWith(color: Colors.grey[600]),
+                              ),
                             ],
                           ),
                         ),
                         if (isSelected)
-                          Icon(Icons.check_circle,
-                              color: Theme.of(context).primaryColor),
+                          Icon(
+                            Icons.check_circle,
+                            color: Theme.of(context).primaryColor,
+                          ),
                       ],
                     ),
                   ),
@@ -239,7 +258,9 @@ class HomeScreen extends StatelessWidget {
   }
 
   Widget _buildStatisticsOverview(
-      BuildContext context, CacheProvider cacheProvider) {
+    BuildContext context,
+    CacheProvider cacheProvider,
+  ) {
     final stats = cacheProvider.statistics;
 
     return Card(
@@ -250,11 +271,12 @@ class HomeScreen extends StatelessWidget {
           children: [
             Row(
               children: [
-                Text('Cache Statistics',
-                    style: Theme.of(context)
-                        .textTheme
-                        .titleMedium
-                        ?.copyWith(fontWeight: FontWeight.bold)),
+                Text(
+                  'Cache Statistics',
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
                 const Spacer(),
                 TextButton.icon(
                   onPressed: () => context.go('/monitoring'),
@@ -267,32 +289,38 @@ class HomeScreen extends StatelessWidget {
             Row(
               children: [
                 Expanded(
-                    child: _buildStatCard(
-                        context,
-                        'Cache Hits',
-                        '${stats.hitCount}',
-                        Icons.trending_up,
-                        CustomColors.success)),
+                  child: _buildStatCard(
+                    context,
+                    'Cache Hits',
+                    '${stats.hitCount}',
+                    Icons.trending_up,
+                    CustomColors.success,
+                  ),
+                ),
                 const SizedBox(width: 12),
                 Expanded(
-                    child: _buildStatCard(
-                        context,
-                        'Cache Misses',
-                        '${stats.missCount}',
-                        Icons.trending_down,
-                        CustomColors.warning)),
+                  child: _buildStatCard(
+                    context,
+                    'Cache Misses',
+                    '${stats.missCount}',
+                    Icons.trending_down,
+                    CustomColors.warning,
+                  ),
+                ),
               ],
             ),
             const SizedBox(height: 12),
             Row(
               children: [
                 Expanded(
-                    child: _buildStatCard(
-                        context,
-                        'Total Entries',
-                        '${stats.totalEntries}',
-                        Icons.storage,
-                        CustomColors.info)),
+                  child: _buildStatCard(
+                    context,
+                    'Total Entries',
+                    '${stats.totalEntries}',
+                    Icons.storage,
+                    CustomColors.info,
+                  ),
+                ),
                 const SizedBox(width: 12),
                 Expanded(
                   child: _buildStatCard(
@@ -314,22 +342,23 @@ class HomeScreen extends StatelessWidget {
                   stats.hitRate > 0.8
                       ? CustomColors.success
                       : stats.hitRate > 0.5
-                          ? CustomColors.warning
-                          : CustomColors.danger,
+                      ? CustomColors.warning
+                      : CustomColors.danger,
                 ),
               ),
               const SizedBox(height: 8),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text('Hit Rate',
-                      style: Theme.of(context).textTheme.bodySmall),
+                  Text(
+                    'Hit Rate',
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
                   Text(
                     '${(stats.hitRate * 100).toStringAsFixed(1)}%',
-                    style: Theme.of(context)
-                        .textTheme
-                        .bodySmall
-                        ?.copyWith(fontWeight: FontWeight.bold),
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                 ],
               ),
@@ -340,8 +369,13 @@ class HomeScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildStatCard(BuildContext context, String title, String value,
-      IconData icon, Color color) {
+  Widget _buildStatCard(
+    BuildContext context,
+    String title,
+    String value,
+    IconData icon,
+    Color color,
+  ) {
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
@@ -355,15 +389,17 @@ class HomeScreen extends StatelessWidget {
           const SizedBox(height: 8),
           Text(
             value,
-            style: Theme.of(context)
-                .textTheme
-                .titleMedium
-                ?.copyWith(fontWeight: FontWeight.bold, color: color),
+            style: Theme.of(context).textTheme.titleMedium?.copyWith(
+              fontWeight: FontWeight.bold,
+              color: color,
+            ),
           ),
           const SizedBox(height: 2),
-          Text(title,
-              style: Theme.of(context).textTheme.bodySmall,
-              textAlign: TextAlign.center),
+          Text(
+            title,
+            style: Theme.of(context).textTheme.bodySmall,
+            textAlign: TextAlign.center,
+          ),
         ],
       ),
     );
@@ -418,11 +454,12 @@ class HomeScreen extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Explore Examples',
-            style: Theme.of(context)
-                .textTheme
-                .titleMedium
-                ?.copyWith(fontWeight: FontWeight.bold)),
+        Text(
+          'Explore Examples',
+          style: Theme.of(
+            context,
+          ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+        ),
         const SizedBox(height: 12),
         GridView.builder(
           shrinkWrap: true,
@@ -456,27 +493,26 @@ class HomeScreen extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                    color: category.color.withValues(alpha: 0.1),
-                    borderRadius: BorderRadius.circular(12)),
+                  color: category.color.withValues(alpha: 0.1),
+                  borderRadius: BorderRadius.circular(12),
+                ),
                 child: Icon(category.icon, size: 32, color: category.color),
               ),
               const SizedBox(height: 12),
               Text(
                 category.title,
-                style: Theme.of(context)
-                    .textTheme
-                    .titleSmall
-                    ?.copyWith(fontWeight: FontWeight.bold),
+                style: Theme.of(
+                  context,
+                ).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.bold),
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 4),
               Expanded(
                 child: Text(
                   category.subtitle,
-                  style: Theme.of(context)
-                      .textTheme
-                      .bodySmall
-                      ?.copyWith(color: Colors.grey[600]),
+                  style: Theme.of(
+                    context,
+                  ).textTheme.bodySmall?.copyWith(color: Colors.grey[600]),
                   textAlign: TextAlign.center,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
@@ -493,11 +529,12 @@ class HomeScreen extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Quick Actions',
-            style: Theme.of(context)
-                .textTheme
-                .titleMedium
-                ?.copyWith(fontWeight: FontWeight.bold)),
+        Text(
+          'Quick Actions',
+          style: Theme.of(
+            context,
+          ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+        ),
         const SizedBox(height: 12),
         Row(
           children: [
@@ -507,8 +544,9 @@ class HomeScreen extends StatelessWidget {
                 icon: const Icon(Icons.clear),
                 label: const Text('Clear Current Cache'),
                 style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.orange,
-                    foregroundColor: Colors.white),
+                  backgroundColor: Colors.orange,
+                  foregroundColor: Colors.white,
+                ),
               ),
             ),
             const SizedBox(width: 12),
@@ -518,7 +556,9 @@ class HomeScreen extends StatelessWidget {
                 icon: const Icon(Icons.clear_all),
                 label: const Text('Clear All Caches'),
                 style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.red, foregroundColor: Colors.white),
+                  backgroundColor: Colors.red,
+                  foregroundColor: Colors.white,
+                ),
               ),
             ),
           ],
@@ -553,45 +593,57 @@ class HomeScreen extends StatelessWidget {
   }
 
   Future<void> _clearCurrentCache(
-      BuildContext context, CacheProvider cacheProvider) async {
+    BuildContext context,
+    CacheProvider cacheProvider,
+  ) async {
     try {
       await cacheProvider.clearCurrentCache();
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
-                '${cacheProvider.currentConfiguration.displayName} cache cleared successfully'),
+              '${cacheProvider.currentConfiguration.displayName} cache cleared successfully',
+            ),
             backgroundColor: CustomColors.success,
           ),
         );
       }
     } catch (e) {
       if (context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
             content: Text('Failed to clear cache: $e'),
-            backgroundColor: CustomColors.danger));
+            backgroundColor: CustomColors.danger,
+          ),
+        );
       }
     }
   }
 
   Future<void> _clearAllCaches(
-      BuildContext context, CacheProvider cacheProvider) async {
+    BuildContext context,
+    CacheProvider cacheProvider,
+  ) async {
     // Show confirmation dialog
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
         title: const Text('Clear All Caches?'),
         content: const Text(
-            'This will clear all cached data from all configurations. This action cannot be undone.'),
+          'This will clear all cached data from all configurations. This action cannot be undone.',
+        ),
         actions: [
           TextButton(
-              onPressed: () => Navigator.of(context).pop(false),
-              child: const Text('Cancel')),
+            onPressed: () => Navigator.of(context).pop(false),
+            child: const Text('Cancel'),
+          ),
           ElevatedButton(
             onPressed: () => Navigator.of(context).pop(true),
             style: ElevatedButton.styleFrom(backgroundColor: Colors.red),
-            child:
-                const Text('Clear All', style: TextStyle(color: Colors.white)),
+            child: const Text(
+              'Clear All',
+              style: TextStyle(color: Colors.white),
+            ),
           ),
         ],
       ),
@@ -601,17 +653,21 @@ class HomeScreen extends StatelessWidget {
       try {
         await cacheProvider.clearAllCaches();
         if (context.mounted) {
-          ScaffoldMessenger.of(
-            context,
-          ).showSnackBar(const SnackBar(
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
               content: Text('All caches cleared successfully'),
-              backgroundColor: CustomColors.success));
+              backgroundColor: CustomColors.success,
+            ),
+          );
         }
       } catch (e) {
         if (context.mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
               content: Text('Failed to clear caches: $e'),
-              backgroundColor: CustomColors.danger));
+              backgroundColor: CustomColors.danger,
+            ),
+          );
         }
       }
     }
@@ -626,10 +682,11 @@ class _ExampleCategory {
   final String route;
   final Color color;
 
-  _ExampleCategory(
-      {required this.title,
-      required this.subtitle,
-      required this.icon,
-      required this.route,
-      required this.color});
+  _ExampleCategory({
+    required this.title,
+    required this.subtitle,
+    required this.icon,
+    required this.route,
+    required this.color,
+  });
 }

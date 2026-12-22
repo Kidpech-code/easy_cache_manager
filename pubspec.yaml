@@ -1,9 +1,9 @@
 name: easy_cache_manager
-description: "High-performance Flutter caching with Hive NoSQL storage, Clean Architecture, intelligent eviction policies, and cross-platform WASM support."
-version: 0.2.1
+description: "HTTP response and key-value caching for Flutter on Hive CE, with TTL, stale-while-offline fallback, size and entry limits, and web/WASM support."
+version: 0.3.0
 homepage: https://github.com/Kidpech-code/easy_cache_manager
 repository: https://github.com/Kidpech-code/easy_cache_manager
-documentation: https://pub.dev/packages/easy_cache_manager
+issue_tracker: https://github.com/Kidpech-code/easy_cache_manager/issues
 
 funding:
   - https://github.com/sponsors/Kidpech-code
@@ -36,10 +36,6 @@ dependencies:
 
   # Cross-platform file system and path utilities
   path_provider: ^2.1.5
-  path: ^1.9.1
-
-  # Universal IO for WASM compatibility
-  universal_io: ^2.2.2
 
   # Web support for WASM compatibility
   web: ^1.1.1
@@ -54,12 +50,6 @@ dependencies:
   # Reactive programming streams
   rxdart: ">=0.28.0 <1.0.0"
 
-  # JSON serialization
-  json_annotation: ^4.9.0
-
-  # Logging utilities
-  logging: ^1.3.0
-
   # Image caching widget is provided via our own widget; remove direct dependency to keep core light
 
 dev_dependencies:
@@ -68,24 +58,11 @@ dev_dependencies:
 
   # Linting and analysis
   path_provider_platform_interface: ^2.1.2
-  flutter_lints: ^3.0.2
-  very_good_analysis: ^5.1.0
-
-  # Testing utilities
-  integration_test:
-    sdk: flutter
+  flutter_lints: ^6.0.0
 
   # Code generation for Hive models
   build_runner: ^2.5.4
   hive_ce_generator: ^1.11.2
-
-  # Performance testing
-  flutter_driver:
-    sdk: flutter
-
-  # Competitor cache for fair comparisons (dev-only)
-  stash: ^5.2.0
-  stash_memory: ^5.2.0
 
 # Configuration for the package analyzer
 analyzer:
