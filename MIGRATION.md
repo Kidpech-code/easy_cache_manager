@@ -11,7 +11,8 @@
   on unlimited growth.
 - **Connectivity:** `CacheManager` no longer probes `google.com` before a
   cache miss. Pass `networkInfo: NetworkInfo()` to keep a pre-check on native
-  platforms; on web, `NetworkInfo()` always reports online.
+  platforms; on web, `NetworkInfo().isConnected` now reads
+  `navigator.onLine`.
 - **Encryption:** `CacheEncryptionUtils`, `EncryptionType`, and
   `AdvancedCacheConfig.enableEncryption`/`encryptionKey` are deprecated.
   `EncryptionType.aes256` now throws `UnsupportedError` instead of returning

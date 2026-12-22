@@ -1,6 +1,5 @@
 import 'package:http/http.dart' as http;
-// Browsers cannot probe connectivity (CORS), so the web stub assumes online.
-import 'network_info_web_stub.dart'
+import 'network_info_web.dart'
     if (dart.library.io) 'network_info_native_impl.dart';
 
 /// Network connectivity checker

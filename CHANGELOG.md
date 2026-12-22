@@ -11,8 +11,8 @@
   arguments; `CacheManager` passes its config values.
 - `CacheManager` makes no connectivity probe by default (it previously sent a
   request to google.com on every cache miss, using the web implementation on
-  all platforms). On web, `NetworkInfo()` now reports online instead of
-  failing a CORS-blocked probe.
+  all platforms). On web, `NetworkInfo().isConnected` uses
+  `navigator.onLine` instead of a CORS-blocked probe that always failed.
 - `EncryptionType.aes256` throws `UnsupportedError` instead of returning
   plaintext. `CacheEncryptionUtils`, `EncryptionType`, and
   `AdvancedCacheConfig.enableEncryption`/`encryptionKey` are deprecated.

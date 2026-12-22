@@ -6,6 +6,7 @@ import 'package:easy_cache_manager/easy_cache_manager.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:web/web.dart' as web;
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -42,8 +43,10 @@ void main() {
 
   test('web NetworkInfo uses HTTP results instead of assuming connectivity',
       () async {
+    final hosts = <String>[];
     final client = MockClient((request) async {
       expect(request.method, 'HEAD');
+      hosts.add(request.url.host);
       return http.Response(
           '', request.url.host == 'reachable.example' ? 204 : 503);
     });
@@ -52,6 +55,8 @@ void main() {
     expect(await network.isHostReachable('reachable.example'), isTrue);
     expect(
         await network.isHostReachable('https://unreachable.example'), isFalse);
-    expect(await network.isConnected, isFalse);
+    // A cross-origin probe would be blocked by CORS; use the browser's flag.
+    expect(await network.isConnected, web.window.navigator.onLine);
+    expect(hosts, ['reachable.example', 'unreachable.example']);
   });
 }
