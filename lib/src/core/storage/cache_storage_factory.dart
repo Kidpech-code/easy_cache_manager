@@ -75,7 +75,7 @@ class CacheStorageFactory {
         'large_files': true,
         'background_sync': true,
         'compression': true,
-        'encryption': true
+        'encryption': false
       };
     }
   }

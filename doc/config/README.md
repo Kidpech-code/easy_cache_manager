@@ -94,8 +94,6 @@ final cache = CacheManager(
     messageCacheTime: Duration(hours: 2),
     // ขนาดใหญ่ (รูปภาพเยอะ)
     maxSize: 800 * 1024 * 1024, // 800MB
-    // เปิด encryption (ข้อมูลส่วนตัว)
-    enableEncryption: true,
   ),
 );
 ```
@@ -172,7 +170,7 @@ final cache = CacheManager.medium(
 
 ```dart
 final cache = CacheManager.large(
-  features: ['encryption', 'multiple_policies', 'advanced_analytics'],
+  features: ['multiple_policies', 'advanced_analytics'],
   maxSize: 1 * 1024 * 1024 * 1024, // 1GB
   backgroundSync: true, // sync ใน background
 );
@@ -266,7 +264,6 @@ final cache = ConfigBuilder()
 ```dart
 final cache = ConfigBuilder()
   .forFinancialApp()
-  .withEncryption('AES256')
   .withShortCache() // ข้อมูลการเงินต้องใหม่
   .withAuditLog(true) // บันทึกการเข้าถึง
   .withSecurityLevel('high')
@@ -280,7 +277,7 @@ final cache = ConfigBuilder()
 | **Simple**     | 25MB   | Cache, Offline        | Basic apps |
 | **Ecommerce**  | 500MB  | Compression, Images   | Shopping   |
 | **News**       | 200MB  | Offline, Fast refresh | Media      |
-| **Social**     | 800MB  | Encryption, Real-time | Social     |
+| **Social**     | 800MB  | Real-time             | Social     |
 | **Game**       | 2GB    | Preload, Assets       | Gaming     |
 | **Enterprise** | Custom | All features          | Business   |
 

@@ -298,7 +298,7 @@ class CacheConfigValidator {
           'cleanupThreshold': 0.7,
           'evictionPolicy': 'lfu',
           'enableCompression': true,
-          'enableEncryption': true,
+          'enableEncryption': false,
         };
 
       case 'ecommerce':

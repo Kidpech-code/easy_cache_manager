@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:math';
 import 'package:crypto/crypto.dart';
 import 'package:flutter/foundation.dart';
 
@@ -6,6 +7,10 @@ import 'package:flutter/foundation.dart';
 enum CompressionType { none, gzip, deflate }
 
 /// Encryption algorithms available
+///
+/// [aes256] is not implemented and throws [UnsupportedError].
+@Deprecated('Encryption is not implemented. To encrypt the Hive boxes, '
+    'use HiveAesCipher from package:hive_ce. Will be removed in 1.0.0.')
 enum EncryptionType { none, aes256 }
 
 /// Utility class for data compression and encryption
@@ -46,7 +51,7 @@ class CacheCompressionUtils {
       return compressed.length / data.length;
     } catch (e) {
       if (kDebugMode) {
-        print(
+        debugPrint(
             'CacheCompressionUtils: Failed to estimate compression ratio: $e');
       }
       return 1.0;
@@ -71,12 +76,13 @@ class CacheCompressionUtils {
       // Placeholder for GZIP compression
       // In a real implementation, you would use dart:io GZipCodec
       if (kDebugMode) {
-        print('CacheCompressionUtils: GZIP compression not implemented yet');
+        debugPrint(
+            'CacheCompressionUtils: GZIP compression not implemented yet');
       }
       return data;
     } catch (e) {
       if (kDebugMode) {
-        print('CacheCompressionUtils: GZIP compression failed: $e');
+        debugPrint('CacheCompressionUtils: GZIP compression failed: $e');
       }
       return data;
     }
@@ -87,12 +93,13 @@ class CacheCompressionUtils {
       // Placeholder for GZIP decompression
       // In a real implementation, you would use dart:io GZipCodec
       if (kDebugMode) {
-        print('CacheCompressionUtils: GZIP decompression not implemented yet');
+        debugPrint(
+            'CacheCompressionUtils: GZIP decompression not implemented yet');
       }
       return data;
     } catch (e) {
       if (kDebugMode) {
-        print('CacheCompressionUtils: GZIP decompression failed: $e');
+        debugPrint('CacheCompressionUtils: GZIP decompression failed: $e');
       }
       return data;
     }
@@ -102,12 +109,13 @@ class CacheCompressionUtils {
     try {
       // Placeholder for Deflate compression
       if (kDebugMode) {
-        print('CacheCompressionUtils: Deflate compression not implemented yet');
+        debugPrint(
+            'CacheCompressionUtils: Deflate compression not implemented yet');
       }
       return data;
     } catch (e) {
       if (kDebugMode) {
-        print('CacheCompressionUtils: Deflate compression failed: $e');
+        debugPrint('CacheCompressionUtils: Deflate compression failed: $e');
       }
       return data;
     }
@@ -117,20 +125,23 @@ class CacheCompressionUtils {
     try {
       // Placeholder for Deflate decompression
       if (kDebugMode) {
-        print(
+        debugPrint(
             'CacheCompressionUtils: Deflate decompression not implemented yet');
       }
       return data;
     } catch (e) {
       if (kDebugMode) {
-        print('CacheCompressionUtils: Deflate decompression failed: $e');
+        debugPrint('CacheCompressionUtils: Deflate decompression failed: $e');
       }
       return data;
     }
   }
 }
 
-/// Utility class for data encryption and decryption
+/// Not an encryption implementation: [EncryptionType.aes256] throws
+/// [UnsupportedError] rather than returning plaintext.
+@Deprecated('Encryption is not implemented. To encrypt the Hive boxes, '
+    'use HiveAesCipher from package:hive_ce. Will be removed in 1.0.0.')
 class CacheEncryptionUtils {
   /// Encrypts data using the specified algorithm and key
   static Future<Uint8List> encrypt(
@@ -139,7 +150,7 @@ class CacheEncryptionUtils {
       case EncryptionType.none:
         return data;
       case EncryptionType.aes256:
-        return await _encryptAES256(data, key);
+        _encryptAES256(data, key);
     }
   }
 
@@ -150,17 +161,14 @@ class CacheEncryptionUtils {
       case EncryptionType.none:
         return data;
       case EncryptionType.aes256:
-        return await _decryptAES256(data, key);
+        _decryptAES256(data, key);
     }
   }
 
-  /// Generates a secure key for encryption
+  /// Generates [length] random bytes from [Random.secure], base64-encoded.
   static String generateKey([int length = 32]) {
-    final bytes = <int>[];
-    for (int i = 0; i < length; i++) {
-      bytes.add(DateTime.now().millisecondsSinceEpoch % 256);
-    }
-    return base64Encode(bytes);
+    final random = Random.secure();
+    return base64Encode(List<int>.generate(length, (_) => random.nextInt(256)));
   }
 
   /// Creates a hash of the encryption key for verification
@@ -181,38 +189,13 @@ class CacheEncryptionUtils {
     }
   }
 
-  // Private encryption methods
-  static Future<Uint8List> _encryptAES256(Uint8List data, String key) async {
-    try {
-      // Placeholder for AES-256 encryption
-      // In a real implementation, you would use a proper crypto library
-      if (kDebugMode) {
-        print('CacheEncryptionUtils: AES-256 encryption not implemented yet');
-      }
-      return data;
-    } catch (e) {
-      if (kDebugMode) {
-        print('CacheEncryptionUtils: AES-256 encryption failed: $e');
-      }
-      return data;
-    }
-  }
+  static Never _encryptAES256(Uint8List data, String key) =>
+      throw UnsupportedError(
+          'AES-256 is not implemented by easy_cache_manager; '
+          'use HiveAesCipher from package:hive_ce.');
 
-  static Future<Uint8List> _decryptAES256(Uint8List data, String key) async {
-    try {
-      // Placeholder for AES-256 decryption
-      // In a real implementation, you would use a proper crypto library
-      if (kDebugMode) {
-        print('CacheEncryptionUtils: AES-256 decryption not implemented yet');
-      }
-      return data;
-    } catch (e) {
-      if (kDebugMode) {
-        print('CacheEncryptionUtils: AES-256 decryption failed: $e');
-      }
-      return data;
-    }
-  }
+  static Never _decryptAES256(Uint8List data, String key) =>
+      _encryptAES256(data, key);
 }
 
 /// Combined utility for compression and encryption operations

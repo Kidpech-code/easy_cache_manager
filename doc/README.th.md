@@ -335,8 +335,6 @@ final cacheManager = CacheManager(
         evictionPolicy: 'lru',
         enableCompression: true,
         compressionThreshold: 1024,
-        enableEncryption: true,
-        encryptionKey: 'your-secret-key-here',
         enableMetrics: true,
         backgroundSync: true,
     ),
@@ -423,7 +421,6 @@ final cacheManager = CacheManager(
         maxCacheSize: 500 * 1024 * 1024,
         evictionPolicy: 'lru',
         enableCompression: true,
-        enableEncryption: true,
     ),
 );
 ```
@@ -539,7 +536,7 @@ CacheBenchmarkSuite(storage: hive).runFullBenchmark();
 
 ### ⚡ การปรับปรุงประสิทธิภาพ
 - การบีบอัดข้อมูลด้วยอัลกอริทึมหลายตัว (GZIP, Deflate)
-- การเข้ารหัส AES-256 สำหรับข้อมูลที่ละเอียดอ่อน
+- ไม่มีการเข้ารหัส: ข้อมูลใน cache เก็บแบบไม่เข้ารหัส
 - ความสามารถในการซิงค์พื้นหลัง
 - การทำความสะอาดอัจฉริยะตามแรงกดดันของที่เก็บข้อมูล
 - การดำเนินการสตรีมมิ่งที่มีประสิทธิภาพด้านหน่วยความจำ
@@ -655,8 +652,6 @@ final cacheManager = CacheManager(
     evictionPolicy: 'lru',
     enableCompression: true,
     compressionThreshold: 1024, // บีบอัดไฟล์ > 1KB
-    enableEncryption: true,
-    encryptionKey: 'your-secret-key-here',
     enableMetrics: true,
     backgroundSync: true,
   ),

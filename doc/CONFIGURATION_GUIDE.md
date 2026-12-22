@@ -34,7 +34,7 @@ final cache = CacheManager(config: AdvancedCacheConfig(...));
 | เพิ่งเริ่มเรียน Flutter?        | **Zero Config**        | ดูคำถามต่อไป           |
 | แค่ต้องการ cache API responses? | **Template Based**     | ดูคำถามต่อไป           |
 | ต้องการควบคุมการทำงานทุกด้าน?   | **Custom Config**      | **Template Based**     |
-| ต้องการ encryption/compression? | **Advanced Config**    | **Standard Config**    |
+| ต้องการ compression?            | **Advanced Config**    | **Standard Config**    |
 | มี requirements พิเศษ?          | **Enterprise Config**  | **Standard Config**    |
 
 ## 📚 **Template Configurations (แนะนำ)**
@@ -114,8 +114,6 @@ CacheManager(config: CacheConfig(
   cleanupThreshold: 0.7,               // เก็บข้อมูลไว้นานหน่อย
   evictionPolicy: 'lfu',               // เก็บไฟล์ที่ใช้บ่อย
   enableCompression: true,
-  enableEncryption: true,              // ข้อมูลงานควรเข้ารหัส
-  encryptionKey: 'your-32-character-secret-key!!',
 ));
 ```
 
@@ -162,9 +160,7 @@ CacheManager(
     compressionLevel: 6,                 // ระดับ 1-9 (9 = บีบแน่นสุด แต่ช้า)
     compressionThreshold: 1024,          // บีบอัดไฟล์ที่ใหญ่กว่า 1KB
 
-    // === การเข้ารหัส ===
-    enableEncryption: true,              // เปิดการเข้ารหัส
-    encryptionKey: 'your-32-character-secret-key!!', // คีย์ 32 ตัวอักษร
+    // === การเข้ารหัส: ไม่รองรับการเข้ารหัส: enableEncryption/encryptionKey ไม่มีผล (ดู CHANGELOG 0.3.0) ===
 
     // === Eviction Policies ===
     evictionPolicy: 'lru',               // วิธีลบข้อมูล: lru, lfu, fifo, ttl
@@ -283,7 +279,6 @@ class SmartCacheManager {
           ? Duration(hours: 6)    // Web: เก็บไม่นาน
           : Duration(days: 7),    // Mobile: เก็บนานได้
         enableCompression: !isWeb, // Web ไม่บีบ (ช้า)
-        enableEncryption: !isWeb,  // Web ไม่เข้ารหัส
         evictionPolicy: isMobile ? 'lru' : 'lfu',
       ),
     );
@@ -373,7 +368,7 @@ class CacheConfigWizard {
 
     // ปรับตาม security
     if (security == 'high') {
-      enableEncryption = true;
+      // ไม่รองรับการเข้ารหัส: enableEncryption/encryptionKey ไม่มีผล (ดู CHANGELOG 0.3.0)
     }
 
     // ปรับตาม update frequency
@@ -411,11 +406,7 @@ final cache = EasyCacheManager.template(AppType.ecommerce);
 // ✅ ตั้งชื่อ cache ให้ unique
 CacheConfig(cacheName: 'myapp_v1_cache');
 
-// ✅ ใช้ encryption สำหรับข้อมูลสำคัญ
-CacheConfig(
-  enableEncryption: true,
-  encryptionKey: 'your-secure-32-character-key!!!!',
-);
+// ⚠️ ไม่มีการเข้ารหัส: อย่าเก็บข้อมูลลับใน cache นี้
 
 // ✅ ตั้งค่า compression สำหรับข้อมูลขนาดใหญ่
 CacheConfig(
@@ -432,9 +423,6 @@ CacheConfig(enableMetrics: true);
 ```dart
 // ❌ อย่าตั้ง cache ใหญ่เกินไปบนมือถือ
 CacheConfig(maxCacheSize: 2000 * 1024 * 1024); // 2GB = มากเกินไป!
-
-// ❌ อย่าใช้ encryption key ที่ง่าย
-CacheConfig(encryptionKey: '12345'); // สั้นเกินไป!
 
 // ❌ อย่าตั้ง maxAge สั้นเกินไป (จะเรียก API บ่อย)
 CacheConfig(maxAge: Duration(seconds: 5)); // สั้นเกินไป!

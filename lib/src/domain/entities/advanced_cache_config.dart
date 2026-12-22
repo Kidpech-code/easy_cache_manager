@@ -6,7 +6,15 @@ class AdvancedCacheConfig extends CacheConfig {
   final bool enableCompression;
   final String compressionType;
   final int compressionLevel;
+
+  /// Has no effect: entries are stored unencrypted.
+  @Deprecated('Has no effect; cached data is not encrypted. '
+      'Will be removed in 1.0.0.')
   final bool enableEncryption;
+
+  /// Has no effect: entries are stored unencrypted.
+  @Deprecated('Has no effect; cached data is not encrypted. '
+      'Will be removed in 1.0.0.')
   final String? encryptionKey;
   final int maxFileSize;
   final bool enableMetrics;

@@ -260,7 +260,7 @@ await SimpleCache.clearAll();
 
 1. **[Configuration Guide](../config/)** - ปรับแต่ง cache ให้เหมาะกับแอป
 2. **[Clean Architecture](../architecture/)** - เรียนรู้สถาปัตยกรรมที่แท้จริง
-3. **[Advanced Features](../advanced/)** - Compression, Encryption, Eviction policies
+3. **[Advanced Features](../advanced/)** - Compression, Eviction policies
 4. **[Performance Optimization](../performance/)** - เพิ่มความเร็ว
 
 ### 🎮 แชลเลนจ์สำหรับมือใหม่
