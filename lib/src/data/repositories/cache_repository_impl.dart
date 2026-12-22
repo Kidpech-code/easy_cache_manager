@@ -29,8 +29,8 @@ class CacheRepositoryImpl implements CacheRepository {
           'maxAge': maxAge?.inMilliseconds,
           'headers': headers,
           'etag': etag,
-          'statusCode': statusCode,
-          'contentType': contentType,
+          'status_code': statusCode,
+          'content_type': contentType,
         },
       );
     } catch (e) {
@@ -55,8 +55,8 @@ class CacheRepositoryImpl implements CacheRepository {
         'maxAge': maxAge?.inMilliseconds,
         'headers': headers,
         'etag': etag,
-        'statusCode': statusCode,
-        'contentType': contentType,
+        'status_code': statusCode,
+        'content_type': contentType,
       });
     } catch (e) {
       if (e is StorageException) rethrow;

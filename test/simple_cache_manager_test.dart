@@ -76,13 +76,15 @@ void main() {
       }
     });
 
-    test('JSON writes preserve the directory used by subsequently opened boxes',
+    test('JSON writes leave the app\'s Hive home directory unchanged',
         () async {
+      final appDirectory = Directory('${testDirectory.path}/app')..createSync();
+      Hive.init(appDirectory.path);
       await SimpleCacheManager.saveJson('directory-check', {'value': 1});
       final probe = await Hive.openBox<dynamic>('directory_probe');
       await probe.put('value', 1);
       await probe.close();
-      expect(File('${testDirectory.path}/directory_probe.hive').existsSync(),
+      expect(File('${appDirectory.path}/directory_probe.hive').existsSync(),
           isTrue);
     });
 

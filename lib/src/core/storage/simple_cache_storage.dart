@@ -84,44 +84,25 @@ class SimpleCacheStorage implements SimpleCacheStorageInterface {
     if (_initialized) return;
 
     try {
-      // Initialize Hive if not already initialized
       if (!Hive.isBoxOpen(_boxName)) {
-        bool hiveInitialized = false;
-        // Try Flutter Hive initialization
-        try {
-          if (!Hive.isAdapterRegistered(0)) {
-            await Hive.initFlutter();
-            hiveInitialized = true;
-          }
-        } catch (_) {}
-        // Try path_provider temp directory
-        if (!hiveInitialized) {
-          try {
-            final tempDir = await path_provider.getTemporaryDirectory();
-            final tempPath = tempDir.path;
-            Hive.init(tempPath);
-            hiveInitialized = true;
-          } catch (_) {}
-        }
-        // Try NativeStorageAdapter.systemTempPath as last fallback
-        if (!hiveInitialized) {
-          try {
-            Hive.init(NativeStorageAdapter.systemTempPath);
-            hiveInitialized = true;
-          } catch (systemTempError) {
-            if (kDebugMode) {
-              debugPrint(
-                  'SimpleCacheStorage: systemTemp fallback failed: $systemTempError');
-            }
-          }
-        }
-        _box = await Hive.openBox<dynamic>(_boxName);
+        // Explicit path: never change the app's Hive home directory.
+        _box = await Hive.openBox<dynamic>(_boxName, path: await _directory());
       } else {
         _box = Hive.box<dynamic>(_boxName);
       }
       _initialized = true;
     } catch (e) {
       throw Exception('Failed to initialize SimpleCacheStorage: $e');
+    }
+  }
+
+  // Same location Hive.initFlutter() used before 0.3.0: persistent data.
+  static Future<String?> _directory() async {
+    if (kIsWeb) return null;
+    try {
+      return (await path_provider.getApplicationDocumentsDirectory()).path;
+    } catch (_) {
+      return NativeStorageAdapter.systemTempPath;
     }
   }
 

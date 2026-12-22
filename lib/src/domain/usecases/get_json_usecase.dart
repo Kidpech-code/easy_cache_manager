@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import '../entities/cache_config.dart';
 import '../entities/cache_entry.dart';
 import '../repositories/cache_repository.dart';
@@ -72,7 +74,7 @@ class GetJsonUseCase {
               .add(effectiveMaxAge)
               .isAfter(DateTime.now())) {
             final loadTime = DateTime.now().difference(startTime);
-            return CacheResult.success(cachedEntry.data as Map<String, dynamic>,
+            return CacheResult.success(_asJson(cachedEntry.data),
                 isFromCache: true, loadTime: loadTime);
           }
         }
@@ -86,7 +88,7 @@ class GetJsonUseCase {
             await _retrieveSafeEntry(cacheKey, headers, effectiveMaxAge);
         if (cachedEntry != null) {
           final loadTime = DateTime.now().difference(startTime);
-          return CacheResult.success(cachedEntry.data as Map<String, dynamic>,
+          return CacheResult.success(_asJson(cachedEntry.data),
               isFromCache: true, loadTime: loadTime);
         }
         return CacheResult.failure(NetworkFailure.noConnection());
@@ -96,9 +98,13 @@ class GetJsonUseCase {
       final data = await networkRepository.fetchJson(url, headers: headers);
 
       // Cache the result
-      await cacheRepository.store(cacheKey, data,
-          maxAge: effectiveMaxAge + config.stalePeriod,
-          contentType: 'application/json');
+      try {
+        await cacheRepository.store(cacheKey, data,
+            maxAge: effectiveMaxAge + config.stalePeriod,
+            contentType: 'application/json');
+      } catch (_) {
+        // A failed cache write must not discard a successful fetch.
+      }
 
       final loadTime = DateTime.now().difference(startTime);
       return CacheResult.success(data, loadTime: loadTime);
@@ -109,7 +115,7 @@ class GetJsonUseCase {
             await _retrieveSafeEntry(cacheKey, headers, effectiveMaxAge);
         if (cachedEntry != null) {
           final loadTime = DateTime.now().difference(startTime);
-          return CacheResult.success(cachedEntry.data as Map<String, dynamic>,
+          return CacheResult.success(_asJson(cachedEntry.data),
               isFromCache: true, loadTime: loadTime);
         }
       }
@@ -118,6 +124,10 @@ class GetJsonUseCase {
           message: 'Failed to fetch data: $e', originalError: e));
     }
   }
+
+  // Hive reads maps back as Map<dynamic, dynamic> at every nesting level.
+  static Map<String, dynamic> _asJson(Object? data) =>
+      jsonDecode(jsonEncode(data)) as Map<String, dynamic>;
 
   Future<CacheEntry?> _retrieveSafeEntry(String cacheKey,
       Map<String, String>? requestHeaders, Duration effectiveMaxAge) async {

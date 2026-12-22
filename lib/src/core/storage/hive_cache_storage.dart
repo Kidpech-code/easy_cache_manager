@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:crypto/crypto.dart';
 import 'package:flutter/foundation.dart';
 import 'package:hive_ce_flutter/hive_flutter.dart';
 // import 'package:hive_ce/hive.dart' as hive_core; // Removed unused import
@@ -31,7 +32,16 @@ class HiveCacheStorage implements PlatformCacheStorage {
   /// key access map for LRU/analytics
   final Map<String, DateTime> _keyAccessMap = {};
 
-  HiveCacheStorage({this.evictionPolicy, this.analytics});
+  /// Oldest entries are evicted after a write that exceeds either limit.
+  final int maxCacheSize;
+  final int maxCacheEntries;
+
+  HiveCacheStorage({
+    this.evictionPolicy,
+    this.analytics,
+    this.maxCacheSize = 100 * 1024 * 1024,
+    this.maxCacheEntries = 10000,
+  });
 
   /// Enable verbose logging for troubleshooting (disabled by default)
   static bool loggingEnabled = false;
@@ -84,48 +94,70 @@ class HiveCacheStorage implements PlatformCacheStorage {
   }
 
   Future<void> _openSharedBoxes() async {
-    if (!Hive.isBoxOpen(_cacheBoxName)) await _initializeHive();
-    if (!Hive.isBoxOpen(_cacheBoxName)) {
-      await Hive.openBox<HiveCacheEntry>(_cacheBoxName);
-    }
-    if (!Hive.isBoxOpen(_statsBoxName)) {
-      await Hive.openBox<HiveCacheStats>(_statsBoxName);
-    }
-    if (!Hive.isBoxOpen(_binaryBoxName)) {
-      await Hive.openBox<Uint8List>(_binaryBoxName);
-    }
+    _registerAdapters();
+    final path = await _boxDirectory();
+    await _openBox<HiveCacheEntry>(_cacheBoxName, path);
+    await _openBox<HiveCacheStats>(_statsBoxName, path);
+    await _openBox<Uint8List>(_binaryBoxName, path);
     final statsBox = Hive.box<HiveCacheStats>(_statsBoxName);
     if (statsBox.get('main') == null) {
       await statsBox.put('main', HiveCacheStats());
     }
   }
 
-  Future<void> _initializeHive() async {
-    if (kIsWeb) {
-      // Web/WASM initialization: no directory, just use Hive.initFlutter()
-      await Hive.initFlutter();
-    } else {
-      // Native platforms: use path_provider or fallback
-      try {
-        final directoryPath =
-            await NativeStorageAdapter.getDocumentsDirectory();
-        await Hive.initFlutter(directoryPath);
-      } catch (e) {
-        // Fallback: use Hive.init with system temp directory for test environments
-        try {
-          Hive.init(NativeStorageAdapter.systemTempPath);
-        } catch (e2) {
-          throw Exception(
-              'Hive initialization failed: $e, fallback failed: $e2');
+  static bool _adaptersRegistered = false;
+
+  static void _registerAdapters() {
+    if (_adaptersRegistered) return;
+    if (Hive.isAdapterRegistered(0) || Hive.isAdapterRegistered(1)) {
+      throw StateError('easy_cache_manager reserves Hive typeId 0 and 1, but '
+          'another adapter is already registered with one of them.');
+    }
+    Hive.registerAdapter(HiveCacheEntryAdapter());
+    Hive.registerAdapter(HiveCacheStatsAdapter());
+    _adaptersRegistered = true;
+  }
+
+  /// Boxes are opened with an explicit path so the app's Hive home is left
+  /// alone. Returns null on web, where Hive uses IndexedDB.
+  static Future<String?> _boxDirectory() async {
+    if (kIsWeb) return null;
+    String base;
+    try {
+      base = await NativeStorageAdapter.getCacheDirectory();
+    } catch (_) {
+      // No path_provider (plain Dart tests): fall back to the temp directory.
+      return '${NativeStorageAdapter.systemTempPath}/easy_cache_manager';
+    }
+    await _deleteLegacyBoxes();
+    return '$base/easy_cache_manager';
+  }
+
+  /// Versions before 0.3.0 kept the boxes in Documents (backed up to iCloud
+  /// and never purged). The data is only a cache, so it is dropped once.
+  static Future<void> _deleteLegacyBoxes() async {
+    try {
+      final documents = await NativeStorageAdapter.getDocumentsDirectory();
+      for (final name in [_cacheBoxName, _statsBoxName, _binaryBoxName]) {
+        // deleteBoxFromDisk would delete an open box of the same name.
+        if (!Hive.isBoxOpen(name) &&
+            await Hive.boxExists(name, path: documents)) {
+          await Hive.deleteBoxFromDisk(name, path: documents);
         }
       }
+    } catch (_) {
+      // Best effort: leftovers only waste space.
     }
-    // Register adapters
-    if (!Hive.isAdapterRegistered(0)) {
-      Hive.registerAdapter(HiveCacheEntryAdapter());
-    }
-    if (!Hive.isAdapterRegistered(1)) {
-      Hive.registerAdapter(HiveCacheStatsAdapter());
+  }
+
+  static Future<void> _openBox<E>(String name, String? path) async {
+    if (Hive.isBoxOpen(name)) return;
+    try {
+      await Hive.openBox<E>(name, path: path);
+    } catch (_) {
+      // An unreadable box would break every later call; it is only a cache.
+      await Hive.deleteBoxFromDisk(name, path: path);
+      await Hive.openBox<E>(name, path: path);
     }
   }
 
@@ -148,14 +180,12 @@ class HiveCacheStorage implements PlatformCacheStorage {
     try {
       final now = DateTime.now();
       final entryCount = _cacheBox?.length ?? 0;
-      const maxEntries = 10000; // default, can be config
       final currentSize = _stats?.totalSizeInBytes ?? 0;
-      const maxSize = 100 * 1024 * 1024; // default 100MB
 
       // Eviction policy check
       if (evictionPolicy != null &&
-          evictionPolicy!
-              .shouldEvict(key, currentSize, maxSize, entryCount, maxEntries)) {
+          evictionPolicy!.shouldEvict(
+              key, currentSize, maxCacheSize, entryCount, maxCacheEntries)) {
         final toEvict = evictionPolicy!.selectKeysToEvict(_keyAccessMap, 1);
         for (final k in toEvict) {
           await remove(k);
@@ -184,7 +214,7 @@ class HiveCacheStorage implements PlatformCacheStorage {
       );
 
       final sw = Stopwatch()..start();
-      await _cacheBox!.put(key, entry);
+      await _cacheBox!.put(_boxKey(key), entry);
       sw.stop();
       _keyAccessMap[key] = now;
       analytics?.recordEvent(CacheAnalyticsEvent(
@@ -197,6 +227,7 @@ class HiveCacheStorage implements PlatformCacheStorage {
       _stats!.totalEntries = _cacheBox!.length;
       _stats!.totalSizeInBytes += entry.sizeInBytes;
       await _statsBox!.put('main', _stats!);
+      await _evictOverLimits();
     } catch (e) {
       if (loggingEnabled && kDebugMode) {
         debugPrint('HiveCacheStorage: Failed to store $key: $e');
@@ -222,11 +253,11 @@ class HiveCacheStorage implements PlatformCacheStorage {
         // Store large binary in file system (native only)
         // On Web/WASM, skip file system, store in Hive only
         // File operations removed for WASM/Web compatibility
-        await _binaryBox!.put(key, bytes);
+        await _binaryBox!.put(_boxKey(key), bytes);
         filePath = null;
       } else {
         // Store in Hive for fast access
-        await _binaryBox!.put(key, bytes);
+        await _binaryBox!.put(_boxKey(key), bytes);
       }
 
       final entry = HiveCacheEntry(
@@ -250,12 +281,13 @@ class HiveCacheStorage implements PlatformCacheStorage {
         filePath: filePath,
       );
 
-      await _cacheBox!.put(key, entry);
+      await _cacheBox!.put(_boxKey(key), entry);
 
       // Update stats
       _stats!.totalEntries = _cacheBox!.length;
       _stats!.totalSizeInBytes += entry.sizeInBytes;
       await _statsBox!.put('main', _stats!);
+      await _evictOverLimits();
     } catch (e) {
       if (loggingEnabled && kDebugMode) {
         debugPrint('HiveCacheStorage: Failed to store bytes $key: $e');
@@ -276,7 +308,7 @@ class HiveCacheStorage implements PlatformCacheStorage {
   Future<CacheEntry?> retrieve(String key) async {
     try {
       final sw = Stopwatch()..start();
-      final entry = _cacheBox!.get(key);
+      final entry = _cacheBox!.get(_boxKey(key));
       sw.stop();
       _keyAccessMap[key] = DateTime.now();
       if (entry == null) {
@@ -314,7 +346,7 @@ class HiveCacheStorage implements PlatformCacheStorage {
   @override
   Future<Uint8List?> retrieveBytes(String key) async {
     try {
-      final entry = _cacheBox!.get(key);
+      final entry = _cacheBox!.get(_boxKey(key));
       if (entry == null || !entry.isBinary) {
         _stats!.incrementMiss();
         await _statsBox!.put('main', _stats!);
@@ -330,7 +362,7 @@ class HiveCacheStorage implements PlatformCacheStorage {
       }
 
       // On Web/WASM, always load from Hive
-      Uint8List? bytes = _binaryBox!.get(key);
+      Uint8List? bytes = _binaryBox!.get(_boxKey(key));
 
       if (bytes != null) {
         _stats!.incrementHit();
@@ -351,7 +383,7 @@ class HiveCacheStorage implements PlatformCacheStorage {
   @override
   Future<bool> exists(String key) async {
     try {
-      final entry = _cacheBox!.get(key);
+      final entry = _cacheBox!.get(_boxKey(key));
       if (entry == null) return false;
 
       // Check expiration
@@ -369,12 +401,12 @@ class HiveCacheStorage implements PlatformCacheStorage {
   @override
   Future<void> remove(String key) async {
     try {
-      final entry = _cacheBox!.get(key);
+      final entry = _cacheBox!.get(_boxKey(key));
       if (entry != null) {
         // Remove binary data if exists
         if (entry.isBinary) {
           // On Web/WASM, always use Hive for binary storage
-          await _binaryBox!.delete(key);
+          await _binaryBox!.delete(_boxKey(key));
         }
 
         // Update stats
@@ -382,7 +414,7 @@ class HiveCacheStorage implements PlatformCacheStorage {
         _stats!.totalEntries = _cacheBox!.length - 1;
 
         // Remove from cache
-        await _cacheBox!.delete(key);
+        await _cacheBox!.delete(_boxKey(key));
         await _statsBox!.put('main', _stats!);
         _keyAccessMap.remove(key);
         analytics?.recordEvent(CacheAnalyticsEvent(type: 'evict', key: key));
@@ -420,7 +452,7 @@ class HiveCacheStorage implements PlatformCacheStorage {
       if (_cacheBox == null) {
         await initialize();
       }
-      return _cacheBox?.keys.cast<String>().toList() ?? [];
+      return _cacheBox?.values.map((entry) => entry.key).toList() ?? [];
     } catch (e) {
       if (loggingEnabled && kDebugMode) {
         debugPrint('HiveCacheStorage: Failed to get all keys: $e');
@@ -479,13 +511,11 @@ class HiveCacheStorage implements PlatformCacheStorage {
     try {
       final now = DateTime.now();
       final expiredKeys = <String>[];
-      int cleanedSize = 0;
 
       // Find expired entries (super fast iteration)
       for (final entry in _cacheBox!.values) {
         if (entry.isExpired) {
           expiredKeys.add(entry.key);
-          cleanedSize += entry.sizeInBytes;
         }
       }
 
@@ -497,10 +527,10 @@ class HiveCacheStorage implements PlatformCacheStorage {
       // Policy-based cleanup (e.g. max entries)
       if (evictionPolicy != null) {
         final entryCount = _cacheBox?.length ?? 0;
-        const maxEntries = 10000;
-        if (evictionPolicy!.shouldEvict('', 0, 0, entryCount, maxEntries)) {
+        if (evictionPolicy!
+            .shouldEvict('', 0, 0, entryCount, maxCacheEntries)) {
           final toEvict = evictionPolicy!
-              .selectKeysToEvict(_keyAccessMap, entryCount - maxEntries);
+              .selectKeysToEvict(_keyAccessMap, entryCount - maxCacheEntries);
           for (final k in toEvict) {
             await remove(k);
           }
@@ -510,7 +540,6 @@ class HiveCacheStorage implements PlatformCacheStorage {
       // Update cleanup stats
       _stats!.incrementEviction(expiredKeys.length);
       _stats!.lastCleanup = now;
-      _stats!.totalSizeInBytes -= cleanedSize;
       await _statsBox!.put('main', _stats!);
     } catch (e) {
       if (loggingEnabled && kDebugMode) {
@@ -563,6 +592,38 @@ class HiveCacheStorage implements PlatformCacheStorage {
   }
 
   // Private helper methods
+
+  // Hive writes a key's UTF-8 length in one byte; shorter keys keep their form.
+  static String _boxKey(String key) {
+    final bytes = utf8.encode(key);
+    return bytes.length <= 255 ? key : 'sha256_${sha256.convert(bytes)}';
+  }
+
+  /// Removes the oldest entries (by createdAt) until both limits hold.
+  Future<void> _evictOverLimits() async {
+    var size = 0;
+    for (final entry in _cacheBox!.values) {
+      size += entry.sizeInBytes;
+    }
+    var count = _cacheBox!.length;
+    if (count <= maxCacheEntries && size <= maxCacheSize) return;
+
+    final oldestFirst = _cacheBox!.values.toList()
+      ..sort((a, b) => a.createdAt.compareTo(b.createdAt));
+    var evicted = 0;
+    for (final entry in oldestFirst) {
+      if (count <= maxCacheEntries && size <= maxCacheSize) break;
+      await remove(entry.key);
+      count--;
+      size -= entry.sizeInBytes;
+      evicted++;
+    }
+    _stats!
+      ..totalSizeInBytes = size
+      ..incrementEviction(evicted);
+    await _statsBox!.put('main', _stats!);
+  }
+
   int _calculateSize(dynamic data) {
     if (data is String) {
       return utf8.encode(data).length;

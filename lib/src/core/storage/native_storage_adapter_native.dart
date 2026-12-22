@@ -15,13 +15,9 @@ class NativeStorageAdapter {
     return directory.path;
   }
 
+  /// Not backed up to iCloud on iOS; the OS may purge it under pressure.
   static Future<String> getCacheDirectory() async {
-    if (Platform.isIOS) {
-      final directory = await getApplicationDocumentsDirectory();
-      return directory.path;
-    } else {
-      final directory = await getApplicationCacheDirectory();
-      return directory.path;
-    }
+    final directory = await getApplicationCacheDirectory();
+    return directory.path;
   }
 }

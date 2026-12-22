@@ -1,6 +1,6 @@
 import 'dart:async';
 import 'dart:typed_data';
-import 'package:easy_cache_manager/src/core/network/network_info_web.dart';
+import 'package:http/http.dart' as http;
 import 'package:rxdart/rxdart.dart';
 import '../domain/entities/cache_config.dart';
 import '../domain/entities/cache_stats.dart';
@@ -75,6 +75,8 @@ class CacheManager {
   final BehaviorSubject<CacheStats> _statsController;
 
   Timer? _cleanupTimer;
+  HiveCacheStorage? _ownedStorage;
+  http.Client? _ownedClient;
 
   /// Stream of cache status updates providing real-time monitoring
   Stream<CacheStatusInfo> get statusStream => _statusController.stream;
@@ -137,10 +139,17 @@ class CacheManager {
   void _initialize(HiveCacheStorage? hiveCacheStorage,
       NetworkRemoteDataSource? remoteDataSource, NetworkInfo? networkInfo) {
     // Initialize dependencies with blazing-fast Hive storage
-    final hiveStorage = hiveCacheStorage ?? HiveCacheStorage();
+    final hiveStorage = hiveCacheStorage ??
+        (_ownedStorage = HiveCacheStorage(
+          maxCacheSize: config.maxCacheSize,
+          maxCacheEntries: config.maxCacheEntries,
+        ));
     _ready = hiveStorage.initialize();
-    final remoteDS = remoteDataSource ?? NetworkRemoteDataSourceImpl();
-    final netInfo = networkInfo ?? NetworkInfoImpl();
+    final remoteDS = remoteDataSource ??
+        NetworkRemoteDataSourceImpl(client: _ownedClient = http.Client());
+    // No probe by default: the request itself decides, and a failed request
+    // falls back to stale cache when offline mode is enabled.
+    final netInfo = networkInfo ?? _AssumeConnected();
 
     final cacheRepository = CacheRepositoryImpl(hiveCacheStorage: hiveStorage);
     final networkRepository = NetworkRepositoryImpl(remoteDataSource: remoteDS);
@@ -377,5 +386,15 @@ class CacheManager {
     _cleanupTimer?.cancel();
     _statusController.close();
     _statsController.close();
+    _ownedClient?.close();
+    unawaited(_ownedStorage?.dispose());
   }
+}
+
+class _AssumeConnected implements NetworkInfo {
+  @override
+  Future<bool> get isConnected async => true;
+
+  @override
+  Future<bool> isHostReachable(String host) async => true;
 }

@@ -102,9 +102,13 @@ class GetBytesUseCase {
       final data = await networkRepository.fetchBytes(url, headers: headers);
 
       // Cache the result
-      await cacheRepository.storeBytes(cacheKey, data,
-          maxAge: effectiveMaxAge + config.stalePeriod,
-          contentType: _inferContentType(url));
+      try {
+        await cacheRepository.storeBytes(cacheKey, data,
+            maxAge: effectiveMaxAge + config.stalePeriod,
+            contentType: _inferContentType(url));
+      } catch (_) {
+        // A failed cache write must not discard a successful fetch.
+      }
 
       final loadTime = DateTime.now().difference(startTime);
       return BytesResult.success(data, loadTime: loadTime);
